@@ -1,0 +1,454 @@
+[
+  {
+    "name": "Kill Bill Pandu",
+    "stats": "HP 950 | Speed Fast | Weight Light | Difficulty ★★☆☆☆",
+    "style": "Comedic Trickster / Counter-Puncher / High-Mobility Zoner",
+    "specials": [
+      "Gajala Train Suitcase Throw",
+      "Please Don't Hit Me Counter",
+      "Bhattu Hot Sambar Spill"
+    ],
+    "ultimate": "FRUSTRATION OVERLOAD: KILL BILL RAMPAGE",
+    "taunt": "Puts hands on hips, nods furiously, shouts \"Choodu! Nenu kooda hero ne!\"",
+    "visual": "Bright yellow-and-black striped Kill Bill tracksuit, oversized aviator sunglasses (that fly slightly off his face when hit!), spiky dyed hair wig, holding a tiny toy plastic katana/whistle.",
+    "normals": [
+      "J (Light): Quick nervous karate chop (4f startup).",
+      "K (Kick): High-knee awkward shin kick (7f startup).",
+      "→ + J: Toy Katana Poke (long reach, safe on block).",
+      "↓ + K: Slip-and-Slide Sweep (trips opponent while Pandu accidentally falls too, recovers fast!).",
+      "I / J+K (Grab): \"Bhattu Slap Exchange\" — slaps opponent twice, gets confused, shoves them away."
+    ],
+    "finish": "Runs forward screaming \"EVADU RA NAAKU OPPOSITE?!\", delivers 12 lightning-fast comedic slaps, summons a giant wooden movie-director chair (Padmashri style) and slams it down with a massive \"PACKUP!\" explosion!",
+    "intro": "\"Kill Bill Pandey! Frustration peak lo undi!\""
+  },
+  {
+    "name": "Simham Babai",
+    "stats": "HP 1200 (Highest in roster) | Speed Slow-Medium | Weight Heavy | Difficulty ★★☆☆☆",
+    "style": "Heavy Juggernaut / Armor Brawler / High-Damage Grappler",
+    "specials": [
+      "Tata Sumo Bumper Charge",
+      "Don't Trouble Counter-Roar",
+      "Rayalaseema Ground Slam"
+    ],
+    "ultimate": "AKHANDA SIMHA TANDAVAM",
+    "taunt": "Points straight at the camera and roars \"Flute jinka mundu oodu... SIMHAM MUNDU KAADU!\"",
+    "visual": "Crisp white linen kurta-pajama with gold wristwatch, thick twirled handlebar mustache, fierce lion-crested belt buckle, optional glowing Trishul/Rudraksha aura during Supers.",
+    "normals": [
+      "J: Thunder Palm Strike (5f, big pushback).",
+      "K: Thigh-Slap Stomp Kick (9f, hits low/mid, causes ground dust).",
+      "→ + J: Thigh-Slap Shockwave (1 hit of Super Armor! Absorbs 1 light attack and blasts forward).",
+      "I / J+K (Grab): Faction Collar Toss — lifts opponent one-handed and slams them onto the ground (DHOOM!)."
+    ],
+    "finish": "Leaps sky-high, catches a glowing golden Trishul, slams down creating a seismic shockwave that flips two background Tata Sumos onto the opponent, finishing with a finger-point pose and thunderclap!",
+    "intro": "\"Don't trouble the trouble! If you trouble the trouble, trouble troubles you!\""
+  },
+  {
+    "name": "Pushpa \"Thaggedhe Le\" Raju",
+    "stats": "HP 1000 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
+    "style": "Agile Rushdown / Mix-Up Fighter",
+    "specials": [
+      "Red Sandalwood Axe Boomerang",
+      "Fire-U Uppercut",
+      "Lungi Slide Mixup"
+    ],
+    "ultimate": "THAGGEDHE LE: SYNDICATE SMASH",
+    "taunt": "Strokes beard under chin, tilts head: \"Pushpa ante flower anukunnava? FIRE-U!\"",
+    "visual": "Tilted right shoulder posture (permanent signature stance!), printed patterned lungi/shirt combo, thick bearded look, red sandalwood dust on boots, swinging wooden axe on hip.",
+    "normals": [
+      "J: Quick Elbow Jab.",
+      "K: Stylish Spinning Heel Kick (Arya/Julayi dance flair).",
+      "→ + J: Shoulder-Tilt Tackle (low-profile, ducks under high projectiles!).",
+      "I / J+K (Grab): Beard-Brush Toss — trips opponent with a lungi-whip and kicks them away."
+    ],
+    "finish": "Chains a high-speed dance-step combo (Srivalli slipper-drop fakeout trip!) into launching the opponent into a towering stack of red sandalwood logs, then flicks a lit match causing a fiery cinematic blast!",
+    "intro": "\"Eyy bidda... idi naa adda!\""
+  },
+  {
+    "name": "Deadpan Babu",
+    "stats": "HP 980 | Speed Medium-Fast | Weight Medium | Difficulty ★★★☆☆",
+    "style": "Precision Zoner / Bullet-Time Punisher",
+    "specials": [
+      "Athadu Coin-Flip Ricochet Shot",
+      "Slow-Mo Sidestep (Bullet Time)",
+      "Pokiri Sliding Tackle"
+    ],
+    "ultimate": "BULLET CHUDALI ANUKOKU",
+    "taunt": "Slow-motion glance sideways: \"Okka sari commit aithe... naa maata nene vinanu.\"",
+    "visual": "Crisp black tailored suit/denim jacket, razor-sharp hair that never moves even during explosions, stone-cold deadpan expression (even when taking damage!), sleek silver pistol/sniper props.",
+    "normals": [
+      "J: Crisp Straight Jab (very fast 4f startup).",
+      "K: Clean Side Kick (long range).",
+      "→ + J: Pokiri Collar-Pop Backfist.",
+      "I / J+K (Grab): Khaleja Taxi-Driver Throw (slams opponent calmly onto invisible car hood)."
+    ],
+    "finish": "Assembles a sniper rifle in 0.4 seconds (like Athadu's church/train montage), fires a golden tracer bullet that travels in dramatic Matrix-style slow-motion straight into the opponent, triggering a massive \"MIND BLOCK!\" blast while Babu walks away calmly!",
+    "intro": "\"Gun chudali anuko tappu ledu... kani bullet chudali anukoku!\""
+  },
+  {
+    "name": "Tiger Chari",
+    "stats": "HP 1020 | Speed Medium-Fast | Weight Medium | Difficulty ★★★★☆",
+    "style": "Stance Switcher (Switches between hilarious Purohit Chari & ferocious Yamadonga/Tiger Rage)",
+    "specials": [
+      "Chari Ladle Uppercut / Tiger Pounce",
+      "Nannu Aapukuntunnav Meter Charge (Stance Toggle)",
+      "Pulihora Prasad Throw"
+    ],
+    "ultimate": "CHARI RAGE: YAMADONGA TANDAVAM",
+    "taunt": "Squeezes hands together in suppressed panic/anger: \"Nannu aapukuntunnav kadhara?!\"",
+    "visual": "Traditional yellow silk dhoti, sacred sandalwood tilak on forehead, tuft of hair (pikkagilaka), holding a shiny brass pooja bell / ladle. In Tiger Rage state, eyes glow fierce amber with golden tiger stripes!",
+    "normals": [
+      "J: Brass Pooja-Bell Bonk.",
+      "K: Dhoti-Tuck Spinning Kick.",
+      "I / J+K (Grab): Purohit Mantra Slap — recites rapid gibberish mantra while slapping opponent 3 times."
+    ],
+    "finish": "Summons twin golden maces + tiger phantom spirits, unleashing an explosive 16-hit rhythm-dance combo ending with a thunderous stage-shaking slam!",
+    "intro": "\"Ayyo Devuda! Ee fight ento, ee gola ento!\""
+  },
+  {
+    "name": "Power Gabbar",
+    "stats": "HP 1000 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
+    "style": "Unpredictable Mix-up / Swagger Counter Fighter",
+    "specials": [
+      "Antakshari Mic Blast",
+      "Cheppanu Brother Parry",
+      "Power Tornado Spin"
+    ],
+    "ultimate": "GABBAR ANTAKSHARI FINALE",
+    "taunt": "Rubs neck, smirks at player: \"Naaku konchem tikkundi... kani daniko lekkundi!\"",
+    "visual": "Khaki police shirt (top buttons open) with red gamcha/towel draped around neck, aviator shades tucked into collar, classic Kushi neck-rub mannerism.",
+    "normals": [
+      "J: Back-of-Neck Snap Jab.",
+      "K: Khaki Boot Roundhouse.",
+      "I / J+K (Grab): Gamcha Whip — wraps red neck-towel around opponent, spins them like a top, and flings them!"
+    ],
+    "finish": "Forces the opponent onto a mini stage, traps them in a hilarious Antakshari spotlight while delivering a barrage of whip-towel strikes and a final slow-motion Kevvu Keka power punch!",
+    "intro": "\"Naa style eh veru!\""
+  },
+  {
+    "name": "Mahishmati Rebel",
+    "stats": "HP 1150 | Speed Medium-Slow | Weight Heavy | Difficulty ★★☆☆☆",
+    "style": "Long-Range Weapon Bruiser / Armor Heavy",
+    "specials": [
+      "Golden Bull Chariot Charge",
+      "Coconut-Tree Catapult",
+      "Sword Spin Shield-Wall"
+    ],
+    "ultimate": "KATTAPPA'S BETRAYAL? NO — MAHISHMATI SMASH!",
+    "taunt": "Raises sword high: \"JAI MAHISHMATI! Hi Darling!\"",
+    "visual": "Towering muscular build in Mahishmati bronze/gold armor with flowing red royal cape, holding a massive broadsword + bull-crest shield (with a Darling rose tucked playfully in his chest plate!).",
+    "normals": [
+      "J: Heavy Gauntlet Punch.",
+      "K: Shield Bash (pushes opponents far back, safe on block).",
+      "→ + J: Long-reach Broadsword Slash.",
+      "I / J+K (Grab): Chatrapathi Shark Uppercut — grabs opponent, yells \"DARLING!\", and launches them straight up!"
+    ],
+    "finish": "Chains a towering shield-launch into leaping 30 feet up, pulling down a massive golden Mahishmati palace pillar and smashing the opponent through the arena floor with tidal water VFX!",
+    "intro": "\"Oka adugu munduku vesina... oka adugu venakki vesina...\""
+  },
+  {
+    "name": "Megaboss Indra",
+    "stats": "HP 1040 | Speed Medium | Weight Medium | Difficulty ★★☆☆☆",
+    "style": "Rhythm-Strike Zoner / Crowd-Hype Fighter",
+    "specials": [
+      "Veena Step Sonic Slide",
+      "Indra Sand-Storm Spin",
+      "Graceful Heel-Drop"
+    ],
+    "ultimate": "VEENA STEP: RAYALASEEMA EARTHQUAKE",
+    "taunt": "Wags finger sternly: \"Mokke kada ani peekeste... PEEKA KOSTHA!\"",
+    "visual": "Iconic Indra white-and-gold dhoti-kurta with flying silk shawl, glowing vintage megastar sunglasses, golden ring-studded fist.",
+    "normals": [
+      "J: Megastar Ring-Fist Jab.",
+      "K: Classic Gang Leader Split-Kick.",
+      "I / J+K (Grab): Collar Lift & Stare — lifts opponent by collar, delivers intense eye-stare that stuns them backward."
+    ],
+    "finish": "Drops onto one knee and executes a hyper-charged Veena Step across the entire arena while classical veena + heavy EDM dappu beats blast, sending tectonic golden waves skyward!",
+    "intro": "\"Boss is Back!\""
+  },
+  {
+    "name": "Mass Khiladi",
+    "stats": "HP 960 | Speed Very Fast | Weight Light-Medium | Difficulty ★★★☆☆",
+    "style": "Hyper-Fast Rushdown / Pressure Monster",
+    "specials": [
+      "Scooter Wheelie Crash",
+      "Whistle Blow Dizzy Wave",
+      "Jinthatha Multi-Kick"
+    ],
+    "ultimate": "FULL KICK: JINTHATHA CARNIVAL",
+    "taunt": "Slaps forehead wildly: \"Naaku Kick kaavali! KICK!\"",
+    "visual": "Flashy red Hawaiian shirt over white tee, retro tinted glasses, hyperactive grin, police whistle around neck (Vikramarkudu Athili Sathi Babu + Kick Kalyan vibes).",
+    "normals": [
+      "J: Rapid-fire Double Slap (3f — fastest jab in the game!).",
+      "K: Flying Knee Strike.",
+      "I / J+K (Grab): Athili Sathi Babu Trunk Slam — stuffs opponent inside a giant metal trunk briefly, kicks trunk away!"
+    ],
+    "finish": "Surrounds opponent with shadow-clones doing the Jinthatha shoulder bounce, traps them inside a speeding auto-rickshaw, and crashes it into a giant \"BOX OFFICE KICK!\" billboard!",
+    "intro": "\"Jinthatha chitha chitha!\""
+  },
+  {
+    "name": "Burning Star Sampoo",
+    "stats": "HP 999 | Speed Medium | Weight Floaty | Difficulty ★★☆☆☆",
+    "style": "Unhinged Joke/Meta Fighter (Bizarre hitboxes, comedic self-harm/buffs, absurd VFX)",
+    "specials": [
+      "Singham 123 Banana Boomerang",
+      "Hrudaya Kaleyam Spare Heart Heal",
+      "Zero-Gravity Somersault"
+    ],
+    "ultimate": "AREY EVARARRA MEERANTHA? — BANANA NUCLEAR SLASH",
+    "taunt": "Looks into camera sobbing dramatically: \"AREY EVARARRA MEERANTHA?!\"",
+    "visual": "Shiny metallic silver-and-neon action vest, wild curly hair blowing even indoors, holding a fresh ripe yellow banana like a deadly samurai katana!",
+    "normals": [
+      "J: Banana Slash (actually cuts like a laser katana!).",
+      "K: Gravity-Defying Float Kick (stays suspended in mid-air 0.5s longer than normal).",
+      "I / J+K (Grab): Emotional Hug — hugs opponent tightly while crying, then blasts them with dramatic melodrama tears!"
+    ],
+    "finish": "Sampoo peels the banana in ultra-slow-mo, leaps into outer space (literally past the Moon!), slashes down splitting the entire stage in half with a rainbow laser, while shouting \"BURNING STAAAAR!\"",
+    "intro": "\"Burning Star! Physics ki kooda dorakanu!\""
+  },
+  {
+    "name": "Techie Kishore",
+    "stats": "HP 940 | Speed Fast | Weight Light | Difficulty ★★★☆☆",
+    "style": "Item-Toss Zoner / Panic Escape Artist",
+    "specials": [
+      "Surf-Excel Biryani Bowl Toss",
+      "Zoom-Call Lag Teleport",
+      "Rolling Office-Chair Dash"
+    ],
+    "ultimate": "DEADLINE PANIC: CORPORATE MELTDOWN",
+    "taunt": "Adjusts glasses in fake NRI accent: \"Excuse me! Idi corporate culture kaadu!\"",
+    "visual": "Formal tucked-in IT shirt with crooked tie, glasses sliding down nose, headset mic on one ear, rolling office chair / frying pan props.",
+    "normals": [
+      "J: Keyboard-Smash Swat.",
+      "K: Office-Chair Spin Kick.",
+      "I / J+K (Grab): HR Escalation — hands opponent a huge stack of \"Performance Review\" papers that explode into confetti!"
+    ],
+    "finish": "Traps opponent in a cubicle wall, rains down falling printers, staplers, burnt frying pans, and overflowing Excel spreadsheets until the cubicle bursts with \"SENT TO HR!\"",
+    "intro": "\"Zoom call undi, quick ga finish cheddam!\""
+  },
+  {
+    "name": "Boondi Sunil",
+    "stats": "HP 970 | Speed Medium-Fast | Weight Light-Medium | Difficulty ★★☆☆☆",
+    "style": "Slippery Evasive / Accidental Combo Fighter",
+    "specials": [
+      "Spicy Boondi Machine-Gun",
+      "Naaku Ardham Kaledu Dodge",
+      "Banana-Slip Stumble Rush"
+    ],
+    "ultimate": "BOONDI STORM: RUBBER-FACE CHAOS",
+    "taunt": "Scratches head blankly: \"Naaku ardham kaledu sir... Malli cheppandi!\"",
+    "visual": "Colorful 2000s retro striped shirt, high-waisted pants, holding a giant paper cone of spicy Boondi, signature rubber-face wide-eyed confused expression.",
+    "normals": [
+      "J: Accidental Elbow Bump.",
+      "K: Clumsy Trip-Kick.",
+      "I / J+K (Grab): Boondi Bag Stuffer — jams a giant bag of spicy Boondi onto opponent's head and bumps them away!"
+    ],
+    "finish": "Summons a massive wedding-catering cauldron of boiling hot Boondi and Mirchi, trips into it, sending an avalanche of crispy snacks tumbling onto the opponent like a comic boulder!",
+    "intro": "\"Boondi tintunnava? Nannu gelakaku!\""
+  },
+  {
+    "name": "Director Spoof",
+    "style": "Mimic",
+    "specials": [
+      "Spoof Camera",
+      "Megaphone Blast",
+      "Retake!"
+    ],
+    "ultimate": "Final Cut",
+    "visual": "Safari suit and megaphone",
+    "normals": [
+      "Slate Slap",
+      "Tripod Kick"
+    ],
+    "stats": "HP 1100",
+    "taunt": "One more take!",
+    "finish": "Final Cut",
+    "intro": "Director Spoof"
+  },
+  {
+    "name": "Box Office Titan",
+    "style": "Armored Producer",
+    "specials": [
+      "Armored Spear",
+      "Paparazzi Flash",
+      "Collection Stampede"
+    ],
+    "ultimate": "1000-Crore Collection",
+    "visual": "Golden reel armor",
+    "normals": [
+      "Reel Strike",
+      "Producer Stomp"
+    ],
+    "stats": "HP 1400",
+    "taunt": "Housefull!",
+    "finish": "1000-Crore Collection",
+    "intro": "Box Office Titan"
+  },
+  {
+    "name": "Farmhouse Boss",
+    "stats": "HP 1060 | Speed Medium | Weight Heavy | Difficulty ★★☆☆☆",
+    "style": "Armored Counter & Sonic Monologue Strategist",
+    "specials": [
+      "Erravelli Chai Chill",
+      "Telangana Slang Boom",
+      "Pink Car Convoy Dash"
+    ],
+    "ultimate": "ERRAVELLI MASTERPLAN",
+    "taunt": "\"Khabaddar! Lekka correct ga untadi!\"",
+    "visual": "White kurta-dhoti, pink shawl, thick specs, steaming teacup.",
+    "normals": [
+      "J: Teacup Saucer Jab",
+      "K: Dhoti Side Sweep",
+      "→ + J: Pink Shawl Whip",
+      "I / J+K (Grab): Masterplan Toss"
+    ],
+    "finish": "Drops a giant pink-lit farmhouse gate over the arena with teacup slow-mo!",
+    "intro": "\"Evaru emanna anukoni... Farmhouse lo chill!\""
+  },
+  {
+    "name": "Global IT Sir",
+    "stats": "HP 990 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
+    "style": "High-Tech Projectile & Rushdown Innovator",
+    "specials": [
+      "Metro & Flyover Launch",
+      "X Clapback Projectile",
+      "Startup Pitch Uppercut"
+    ],
+    "ultimate": "CYBERABAD HYPER-TOWER",
+    "taunt": "\"Global standard ante idi!\"",
+    "visual": "Navy Nehru jacket, sleek smartwatch, glowing presentation tablet.",
+    "normals": [
+      "J: Smartwatch Jab",
+      "K: Flyover Kick",
+      "→ + J: Tablet Slash",
+      "I / J+K (Grab): Fact-Check Shove"
+    ],
+    "finish": "Summons neon HITEC City glass towers and a fleet of tech drones!",
+    "intro": "\"Welcome to Global Hyderabad!\""
+  },
+  {
+    "name": "Dhammu Chief",
+    "stats": "HP 1020 | Speed Fast | Weight Medium | Difficulty ★★☆☆☆",
+    "style": "Relentless Rushdown & Express Transit Brawler",
+    "specials": [
+      "Dhammu Unte Raa Rush",
+      "Free Express Bus Dash",
+      "Rally Megaphone Blast"
+    ],
+    "ultimate": "ASSEMBLY HURRICANE",
+    "taunt": "\"Taggede ledu... Guarantee!\"",
+    "visual": "Crisp white shirt, rolled-up sleeves, stadium megaphone.",
+    "normals": [
+      "J: Sleeve-Roll Jab",
+      "K: Rally Stomp Kick",
+      "→ + J: Megaphone Shoulder Charge",
+      "I / J+K (Grab): Guarantee Slam"
+    ],
+    "finish": "Unleashes a roaring green-and-white Express Bus whirlwind across the stage!",
+    "intro": "\"Dhammu unte raa! Stage meedaki raa!\""
+  },
+  {
+    "name": "Button Master",
+    "stats": "HP 1050 | Speed Medium | Weight Heavy | Difficulty ★★☆☆☆",
+    "style": "Calm Counter-Parry & Coin-Drop Zoner",
+    "specials": [
+      "Nokkaanu Button Coin Drop",
+      "Nenu Vintunna Calm Parry",
+      "Endless Yatra Sprint"
+    ],
+    "ultimate": "MEGAWATT WELFARE BUTTON",
+    "taunt": "\"11 kadu... 175 level idi!\"",
+    "visual": "Blue and white formal shirt, calm eternal smile, red button podium.",
+    "normals": [
+      "J: Calm Palm Tap",
+      "K: Yatra Step Kick",
+      "→ + J: Podium Slam",
+      "I / J+K (Grab): Direct Transfer Toss"
+    ],
+    "finish": "Drops an orbital glowing red button that showers golden coin sacks!",
+    "intro": "\"Nenu vintunna... nenu unna!\""
+  },
+  {
+    "name": "Vision 2099",
+    "stats": "HP 1010 | Speed Medium-Fast | Weight Medium | Difficulty ★★★☆☆",
+    "style": "Hologram Shield & Turbo Cycle Striker",
+    "specials": [
+      "I Am Senior Most Barrier",
+      "Raa Kadilosthaara Cycle Charge",
+      "Data Analytics Laser"
+    ],
+    "ultimate": "VISION 2099 OVERDRIVE",
+    "taunt": "\"Cellphone techi nene! Internet techi nene!\"",
+    "visual": "Yellow-accent kurta, AR glasses, neon cyber cycle wheel.",
+    "normals": [
+      "J: AR Pointer Jab",
+      "K: Cycle Pedal Kick",
+      "→ + J: Seniority Bash",
+      "I / J+K (Grab): Blueprint Toss"
+    ],
+    "finish": "Projects futuristic glass towers and launches a glowing cyber-cycle meteor!",
+    "intro": "\"I am senior most! Vision 2099!\""
+  },
+  {
+    "name": "World Peace Paul",
+    "stats": "HP 970 | Speed Fast | Weight Light | Difficulty ★★★☆☆",
+    "style": "Chaotic Multi-Poke & Helicopter Trickster",
+    "specials": [
+      "Buddhi Unda Burra Unda Poke",
+      "World Peace Helicopter Drop",
+      "Intlo Padukovatam Spin"
+    ],
+    "ultimate": "GLOBAL PEACE DUNK",
+    "taunt": "\"Trump kooda naa friend eh!\"",
+    "visual": "Flashy suit, dramatic pointing finger, mini toy helicopter.",
+    "normals": [
+      "J: Dramatic Finger Poke",
+      "K: Suit Spin Kick",
+      "→ + J: Peace Chopper Swipe",
+      "I / J+K (Grab): Diplomatic Shake"
+    ],
+    "finish": "Spins a giant globe like a basketball and slam-dunks it for world peace!",
+    "intro": "\"Peace! World Peace! Stop the fight!\""
+  },
+  {
+    "name": "Paalammina Star",
+    "stats": "HP 1000 | Speed Medium-Fast | Weight Medium | Difficulty ★★☆☆☆",
+    "style": "Hurricane Sneeze & Buzzword Zoner",
+    "specials": [
+      "Paalammina Poolammina Splash",
+      "Nenu Thummithe Tuphan Sneeze",
+      "AI Technology Buzzword Toss"
+    ],
+    "ultimate": "TUPHAN ANNUAL DAY",
+    "taunt": "\"Chaala famous aina!\"",
+    "visual": "Bright silk shirt, steel milk can, marigold flower garland.",
+    "normals": [
+      "J: Milk-Can Bonk",
+      "K: Garland Whip Kick",
+      "→ + J: Campus Swagger Bump",
+      "I / J+K (Grab): Garland Trap"
+    ],
+    "finish": "Summons a roaring cyclone of flying steel milk cans and marigold garlands!",
+    "intro": "\"Paalammina, poolammina... chaala famous aina!\""
+  },
+  {
+    "name": "7 O'Clock Producer",
+    "stats": "HP 980 | Speed Medium-Fast | Weight Light-Medium | Difficulty ★★☆☆☆",
+    "style": "Dramatic Counter & Tear-Blast Wildcard",
+    "specials": [
+      "Aadhi Thappa Counter",
+      "7 O'Clock Challenge Rush",
+      "Devotional Tear Waterfall"
+    ],
+    "ultimate": "BLOCKBUSTER MONEY CANNON",
+    "taunt": "\"Aadhi thappa?!\"",
+    "visual": "Flashy producer jacket, megaphone, giant cardboard 7 O'Clock blade prop.",
+    "normals": [
+      "J: Megaphone Jab",
+      "K: Premiere Red-Carpet Kick",
+      "→ + J: Cardboard Blade Slash",
+      "I / J+K (Grab): Blockbuster Hug"
+    ],
+    "finish": "Fires an overflowing blockbuster money cannon across the red carpet!",
+    "intro": "\"Aadhi thappa?! Cheppandi!\""
+  }
+]

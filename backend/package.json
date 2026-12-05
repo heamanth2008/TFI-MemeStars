@@ -1,0 +1,14 @@
+{
+  "name": "fightkaro-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "ws": "^8"
+  },
+  "devDependencies": {
+    "@types/ws": "^8"
+  }
+}

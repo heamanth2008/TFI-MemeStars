@@ -1,0 +1,24 @@
+{
+  "name": "tfi-fightkaro",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build --workspaces",
+    "typecheck": "tsc --noEmit && tsc -p backend --noEmit",
+    "test": "vitest run frontend/src --config frontend/vite.config.ts",
+    "start": "node backend/dist/signaling-server.js",
+    "deploy": "npm run build && wrangler deploy",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.171.0"
+  }
+}

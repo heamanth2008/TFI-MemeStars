@@ -1,0 +1,168 @@
+const DB_NAME = 'tfi-memestars-assets'
+const DB_VERSION = 1
+const FACE_STORE = 'faces'
+const VOICE_STORE = 'voices'
+
+export interface StoredAsset {
+  key: string
+  blob: Blob
+  mime: string
+  fileName: string
+  updatedAt: number
+}
+
+const LEGACY_KEYS: [string, string][] = [
+  ['fight-creator', 'memestars-creator'],
+  ['fight-name', 'memestars-name'],
+  ['fight-bosses', 'memestars-bosses'],
+  ['fight-hud', 'memestars-hud'],
+]
+
+export function migrateLegacyStorage(): void {
+  if (typeof localStorage === 'undefined') return
+  for (const [legacyKey, nextKey] of LEGACY_KEYS) {
+    try {
+      const legacyVal = localStorage.getItem(legacyKey)
+      const nextVal = localStorage.getItem(nextKey)
+      if (legacyVal !== null && nextVal === null) {
+        localStorage.setItem(nextKey, legacyVal)
+      } else if (nextVal !== null && legacyVal === null) {
+        localStorage.setItem(legacyKey, nextVal)
+      }
+    } catch {
+      // Ignore storage quota or private browsing errors
+    }
+  }
+}
+
+export function readPref(legacyKey: string, nextKey: string): string | null {
+  if (typeof localStorage === 'undefined') return null
+  try {
+    return localStorage.getItem(nextKey) ?? localStorage.getItem(legacyKey)
+  } catch {
+    return null
+  }
+}
+
+export function writePref(legacyKey: string, nextKey: string, value: string): void {
+  if (typeof localStorage === 'undefined') return
+  try {
+    localStorage.setItem(nextKey, value)
+    localStorage.setItem(legacyKey, value)
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function openDb(): Promise<IDBDatabase | null> {
+  if (typeof indexedDB === 'undefined') return Promise.resolve(null)
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(DB_NAME, DB_VERSION)
+      req.onupgradeneeded = () => {
+        const db = req.result
+        if (!db.objectStoreNames.contains(FACE_STORE)) db.createObjectStore(FACE_STORE)
+        if (!db.objectStoreNames.contains(VOICE_STORE)) db.createObjectStore(VOICE_STORE)
+      }
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+async function putRecord(storeName: string, key: string, value: StoredAsset): Promise<void> {
+  const db = await openDb()
+  if (!db) return
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite')
+    tx.objectStore(storeName).put(value, key)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => reject(tx.error)
+  })
+}
+
+async function getRecord(storeName: string, key: string): Promise<StoredAsset | null> {
+  const db = await openDb()
+  if (!db) return null
+  return new Promise((resolve) => {
+    const tx = db.transaction(storeName, 'readonly')
+    const req = tx.objectStore(storeName).get(key)
+    req.onsuccess = () => resolve((req.result as StoredAsset | undefined) ?? null)
+    req.onerror = () => resolve(null)
+  })
+}
+
+async function deleteRecord(storeName: string, key: string): Promise<void> {
+  const db = await openDb()
+  if (!db) return
+  await new Promise<void>((resolve) => {
+    const tx = db.transaction(storeName, 'readwrite')
+    tx.objectStore(storeName).delete(key)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => resolve()
+  })
+}
+
+async function listKeys(storeName: string): Promise<string[]> {
+  const db = await openDb()
+  if (!db) return []
+  return new Promise((resolve) => {
+    const tx = db.transaction(storeName, 'readonly')
+    const req = tx.objectStore(storeName).getAllKeys()
+    req.onsuccess = () => resolve((req.result as string[]) ?? [])
+    req.onerror = () => resolve([])
+  })
+}
+
+export const AssetStore = {
+  faceKey: (fighterId: string, expression: string) => `${fighterId}:${expression}`,
+  voiceKey: (fighterId: string, voiceKey: string) => `${fighterId}:${voiceKey}`,
+
+  saveFace(fighterId: string, expression: string, blob: Blob, fileName: string) {
+    const key = this.faceKey(fighterId, expression)
+    return putRecord(FACE_STORE, key, {
+      key,
+      blob,
+      mime: blob.type || 'image/png',
+      fileName,
+      updatedAt: Date.now(),
+    })
+  },
+
+  loadFace(fighterId: string, expression: string) {
+    return getRecord(FACE_STORE, this.faceKey(fighterId, expression))
+  },
+
+  deleteFace(fighterId: string, expression: string) {
+    return deleteRecord(FACE_STORE, this.faceKey(fighterId, expression))
+  },
+
+  listFaceKeys() {
+    return listKeys(FACE_STORE)
+  },
+
+  saveVoice(fighterId: string, voiceKey: string, blob: Blob, fileName: string) {
+    const key = this.voiceKey(fighterId, voiceKey)
+    return putRecord(VOICE_STORE, key, {
+      key,
+      blob,
+      mime: blob.type || 'audio/mpeg',
+      fileName,
+      updatedAt: Date.now(),
+    })
+  },
+
+  loadVoice(fighterId: string, voiceKey: string) {
+    return getRecord(VOICE_STORE, this.voiceKey(fighterId, voiceKey))
+  },
+
+  deleteVoice(fighterId: string, voiceKey: string) {
+    return deleteRecord(VOICE_STORE, this.voiceKey(fighterId, voiceKey))
+  },
+
+  listVoiceKeys() {
+    return listKeys(VOICE_STORE)
+  },
+}
