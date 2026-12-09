@@ -1,7 +1,7 @@
 export const FIXED_DT_MS = 1000 / 60
 export const STAGE_WIDTH = 2400,
-  VIEW_WIDTH = 1920,
-  VIEW_HEIGHT = 1080
+  VIEW_WIDTH = 1280,
+  VIEW_HEIGHT = 720
 export const FP = 16
 export const HITSTOP = {
   light: 3,

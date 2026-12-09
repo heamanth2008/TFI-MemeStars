@@ -26,7 +26,7 @@ for(const [width,height] of [[1280,720],[844,390]]){
  await hold(page,'d',600);await hold(page,'l',90)
  await expect(page.locator('.ticker')).toContainText(/FRUSTRATION/i)
  if(width===844){await expect(page.locator('.pad')).toBeVisible();await page.getByRole('button',{name:'Adjust HUD'}).click();await expect(page.locator('.adjuster')).toBeVisible()}
- const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export practice GIF'}).click();const file=await dl;expect(file.suggestedFilename()).toMatch(/\.gif$/);const data=await readFile((await file.path())!);expect(data.subarray(0,3).toString()).toBe('GIF');expect(data.readUInt16LE(6)).toBe(1280);expect(data.readUInt16LE(8)).toBe(720);expect(err).toEqual([])
+ const dl=page.waitForEvent('download');await page.getByRole('button',{name:'Export practice GIF'}).click();const file=await dl;expect(file.suggestedFilename()).toMatch(/\.gif$/);const data=await readFile((await file.path())!);expect(data.subarray(0,3).toString()).toBe('GIF');expect(data.readUInt16LE(6)).toBe(640);expect(data.readUInt16LE(8)).toBe(360);expect(err).toEqual([])
  })}
 test('room link connects two peers and a spectator, shows damage and disconnect',async({browser,page})=>{
  const err=errors(page);await page.goto('/');await page.getByRole('button',{name:'PLAY WITH A FRIEND',exact:true}).click();await page.getByRole('button',{name:'Create room'}).click()

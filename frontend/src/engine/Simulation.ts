@@ -108,6 +108,7 @@ export class Simulation {
       return this.events
     }
     const contacts: Contact[] = []
+    let pendingSuperFreeze = 0
     for (const i of slots) {
       const f = s.fighters[i]
       if (f.twist > 0) f.twist--
@@ -123,9 +124,10 @@ export class Simulation {
         meter(f, INTERVAL_TWIST_HYPE_GAIN)
         this.emit('twist', i, 'INTERVAL BANG!')
       }
-      this.act(i, masks[i], keys[i], contacts)
+      if (this.act(i, masks[i], keys[i], contacts)) {
+        pendingSuperFreeze = HITSTOP.super
+      }
     }
-    if (s.freeze > 0) return this.events
     for (const i of slots) this.physics(i)
     separate(...s.fighters)
     for (const i of slots) this.attack(i, contacts)
@@ -142,6 +144,7 @@ export class Simulation {
     }
     if (s.time > 0) s.time--
     if (s.time === 0 || s.fighters.some((f) => f.hp === 0)) this.endRound()
+    if (pendingSuperFreeze > 0) s.freeze = Math.max(s.freeze, pendingSuperFreeze)
     return this.events
   }
   private act(
@@ -149,7 +152,7 @@ export class Simulation {
     mask: number,
     keys: ReturnType<typeof record>,
     contacts: Contact[],
-  ) {
+  ): boolean {
     const f = this.state.fighters[i]
     f.age++
     if(f.rage>0)f.rage--
@@ -174,7 +177,7 @@ export class Simulation {
         })
         f.grabBy = null
       }
-      return
+      return false
     }
     if (f.mode === 'SUPER_FREEZE') {
       f.mode = 'SUPER_ACTIVE'
@@ -182,12 +185,22 @@ export class Simulation {
     }
     if (f.move) {
       const m = profile(f,f.move)
-      const cancel=f.connected && f.age>=m.startup+m.active && ['punch','kick'].includes(f.move) && f.history.queued && ['kick','forwardKick','ex','super'].includes(f.history.queued)
+      const allowedCancels =
+        f.move === 'punch'
+          ? ['kick', 'forwardKick', 'ex', 'super']
+          : f.move === 'kick'
+            ? ['forwardKick', 'ex', 'super']
+            : []
+      const cancel =
+        f.connected &&
+        f.age >= m.startup + m.active &&
+        !!f.history.queued &&
+        allowedCancels.includes(f.history.queued)
       if (f.id === 'kill_bill_pandu' && f.move === 'sweep' && f.age >= m.startup + m.active) {
         enter(f, 'KNOCKDOWN', Math.max(0, m.recovery - 1))
-        return
+        return false
       }
-      if (f.age < m.startup + m.active + m.recovery && !cancel) return
+      if (f.age < m.startup + m.active + m.recovery && !cancel) return false
       enter(f, 'IDLE')
     }
     if (f.mode === 'TAUNT') {
@@ -196,16 +209,24 @@ export class Simulation {
         const deputy = f.id === 'power_gabbar' && f.altStyle === 3
         this.emit('taunt', i, deputy ? deputyTauntVoice.subtitleText : (roster[f.id].taunt.match(/"([^"]+)"/)?.[1]??roster[f.id].taunt))
       } else if (f.age < TAUNT_LOCK_FRAMES || (!f.history.queued && !mask))
-        return
+        return false
       enter(f, 'IDLE')
     }
     if (f.lock > 0) {
       f.lock--
-      return
+      return false
     }
-    if (f.mode === 'LAUNCHED' || f.mode === 'WALL_BOUNCE') return
+    if (f.mode === 'LAUNCHED' || f.mode === 'WALL_BOUNCE') return false
     f.combo = 0
-    const queued = f.history.queued
+    const rawQueued = f.history.queued
+    const queued =
+      f.y > 0
+        ? rawQueued === 'punch' || rawQueued === 'forwardPunch' || rawQueued === 'downPunch'
+          ? 'jumpPunch'
+          : rawQueued === 'kick' || rawQueued === 'forwardKick' || rawQueued === 'downKick'
+            ? 'jumpKick'
+            : null
+        : rawQueued
     if (queued && f.hype >= moves[queued].meterCost) {
       f.copied=null
       const foe=this.state.fighters[other(i)]
@@ -226,8 +247,8 @@ export class Simulation {
       f.move = queued
       f.connected = false
       meter(f, -moves[queued].meterCost)
-      if (queued === 'super') this.state.freeze = HITSTOP.super
-      this.emit(queued === 'super' ? 'super' : 'start', i, m.voiceCue, m)
+      const triggeredSuper = queued === 'super'
+      this.emit(triggeredSuper ? 'super' : 'start', i, m.voiceCue, m)
       if (m.isSpecialOrSuper) {
         this.events.push({
           tick: this.state.tick,
@@ -245,7 +266,7 @@ export class Simulation {
           durationFrames: Math.max(54, m.startup + m.active + m.recovery + 24),
         })
       }
-      return
+      return triggeredSuper
     }
     if (keys.pressed & Input.Taunt && !f.y) {
       enter(f, 'TAUNT')
@@ -265,11 +286,11 @@ export class Simulation {
         priority: 2,
         durationFrames: 75,
       })
-      return
+      return false
     }
     if (!f.y && (keys.doubleTap || keys.pressed & Input.Dash)) {
       enter(f, mask & back(f.facing) ? 'BACKDASH' : 'DASH', 7)
-      return
+      return false
     }
     if (!f.y && keys.pressed & Input.Up) {
       f.vy = 20 * FP
@@ -283,6 +304,7 @@ export class Simulation {
     }
     if (!(mask & Input.Down))
       f.x = limit(f.x + direction * (f.guardAge ? 3 : roster[f.id].speed) * FP * (f.rage?1.2:1) | 0)
+    return false
   }
   private physics(i: Slot) {
     const f = this.state.fighters[i]
@@ -300,8 +322,8 @@ export class Simulation {
       if (!f.y) {
         f.vy = 0
         f.juggle = 0
-        if (f.mode === 'LAUNCHED' || f.mode === 'WALL_BOUNCE')
-          enter(f, 'KNOCKDOWN', 16)
+        if (f.move === 'jumpPunch' || f.move === 'jumpKick') enter(f, 'IDLE', 4)
+        else if (f.mode === 'LAUNCHED' || f.mode === 'WALL_BOUNCE') enter(f, 'KNOCKDOWN', 16)
       }
     }
   }
@@ -321,10 +343,10 @@ export class Simulation {
       f = s.fighters[i],
       t = s.fighters[other(i)]
     if (!f.move) return
-    const m = profile(f,f.move)
-    if (f.age < m.startup || f.age >= m.startup + m.active) return
-    if(m.behavior==='copy' && !t.lastSpecial){this.emit('start',i,'Roll camera!');f.connected=true}
-    if(f.connected && (m.delivery!=='strike'||(m.count??1)<=1||(f.age-m.startup)%3!==0))return
+    const rawMove = profile(f, f.move)
+    if (f.age < rawMove.startup || f.age >= rawMove.startup + rawMove.active) return
+    const m = rawMove.behavior === 'copy' && !t.lastSpecial ? roster[f.id].moves.downPunch : rawMove
+    if (f.connected && (m.delivery !== 'strike' || (m.count ?? 1) <= 1 || (f.age - m.startup) % 3 !== 0)) return
     if(['stance','heal','teleport','reflect','counter','dodge','teleCounter','shield'].includes(m.behavior||'')){
       if(f.age===m.startup){
        if(m.behavior==='stance'){f.rage=f.rage?0:480;if(f.rage)meter(f,8)}
@@ -414,7 +436,7 @@ export class Simulation {
       }
     }
   }
-  private resolve({ owner, target, move: m, counter, thrown }: Contact) {
+  private resolve({ owner, target, move: m, counter, thrown }: Contact, isCounterReply = false) {
     const s = this.state,
       a = s.fighters[owner],
       b = s.fighters[target]
@@ -434,7 +456,7 @@ export class Simulation {
       this.emit('grab', owner, m.voiceCue, m)
       return
     }
-    if(b.move && !thrown){
+    if(b.move && !thrown && !isCounterReply){
      const reply=profile(b,b.move)
      if(b.age>=reply.startup && b.age<reply.startup+reply.active && ['counter','reflect','teleCounter','dodge'].includes(reply.behavior||'')){
       const dodgeInvalid = reply.behavior==='dodge' && (m.isLow || m.delivery!=='strike' || Math.abs(a.x-b.x)>160*FP)
@@ -442,7 +464,7 @@ export class Simulation {
        if(reply.behavior==='teleCounter')b.x=limit(a.x-a.facing*58*FP)
        enter(b,'ATTACK');b.move=reply.behavior==='counter'?'flurry':'punch';b.age=roster[b.id].moves[b.move].startup;b.connected=true
        const counterMove={...roster[b.id].moves[b.move],damage:reply.behavior==='counter'?23:65,launchVelocity:reply.behavior==='dodge'&&b.id==='boondi_sunil'?17:roster[b.id].moves[b.move].launchVelocity,comicWord:reply.behavior==='counter'?'NANNU KOTTARU ENTI?!':reply.voiceCue}
-       this.resolve({owner:target,target:owner,move:counterMove,counter:true});return
+       this.resolve({owner:target,target:owner,move:counterMove,counter:true}, true);return
       }
      }
     }

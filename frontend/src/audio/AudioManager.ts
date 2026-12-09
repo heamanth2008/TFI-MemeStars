@@ -83,6 +83,26 @@ export class AudioManager {
     this.notify()
   }
 
+  setMuted(muted: boolean) {
+    this.muted = muted
+    this.notify()
+  }
+
+  async hydrateFighterVoices(fighterId: FighterId): Promise<void> {
+    if (!this.ctx) return
+    try {
+      const keys = await AssetStore.listVoiceKeys()
+      const prefix = `${fighterId}:`
+      await Promise.all(
+        keys
+          .filter((k) => k.startsWith(prefix))
+          .map((k) => this.resolveVoiceBuffer(fighterId, k.slice(prefix.length))),
+      )
+    } catch {
+      // Ignore storage read failures
+    }
+  }
+
   async start() {
     try {
       if (!this.ctx && typeof AudioContext !== 'undefined') {

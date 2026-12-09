@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url'
 import {WebSocketServer,WebSocket} from 'ws'
 import {api} from './leaderboard-api.js'
 const root=fileURLToPath(new URL('../../frontend/dist/',import.meta.url))
-const mime:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2'}
+const mime:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'}
 const server=createServer(async(req,res)=>{try{if(await api(req,res))return
  const pathname=decodeURIComponent(new URL(req.url??'/','http://localhost').pathname)
  const file=resolve(root,'.'+(pathname==='/'?'/index.html':pathname))

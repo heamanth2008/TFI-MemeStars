@@ -20,17 +20,32 @@ export function LobbyStageCanvas({
   useEffect(() => {
     let raf = 0
     let tick = 0
+    let last = 0
+    let acc = 0
+    const STEP_MS = 1000 / 60
     const unsub = memeFaces.subscribe(() => {
       // Next RAF frame automatically picks up newly hydrated stickers
     })
 
-    const paint = () => {
+    const paint = (now: number) => {
+      raf = requestAnimationFrame(paint)
+      if (document.hidden) {
+        last = now
+        return
+      }
+      acc += Math.min(100, now - (last || now))
+      last = now
+      if (acc < STEP_MS) return
+      while (acc >= STEP_MS) {
+        acc -= STEP_MS
+        tick++
+      }
+
       const canvas = ref.current
       if (!canvas) return
       const c = canvas.getContext('2d')
       if (!c) return
       const cur = stateRef.current
-      tick++
       c.clearRect(0, 0, 1280, 720)
       background(c, cur.stage, tick, 0, 0, false, false, false, 0, false)
 
@@ -73,8 +88,6 @@ export function LobbyStageCanvas({
         yaw: p2Yaw,
       })
       c.restore()
-
-      raf = requestAnimationFrame(paint)
     }
 
     raf = requestAnimationFrame(paint)

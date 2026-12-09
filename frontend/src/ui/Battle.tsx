@@ -77,7 +77,7 @@ export function Battle({config:q,room,home,swap,again,next,ladder}:{config:Setup
  const blur=()=>{keys.clear();pressed.clear();touch.current=0}
  const key=(e:KeyboardEvent)=>{if((e.target as HTMLElement)?.matches('input,select'))return
  if(e.type==='keydown'&&!e.repeat&&e.code==='Escape'&&!room)setPause(v=>!v)
- if(e.type==='keydown'&&!e.repeat&&e.code==='KeyM')sound.muted=!sound.muted
+ if(e.type==='keydown'&&!e.repeat&&e.code==='KeyM')sound.setMuted(!sound.muted)
  if(!bindings[e.code])return;e.preventDefault();if(e.type==='keyup')keys.delete(e.code);else {keys.add(e.code);if(!e.repeat)pressed.add(e.code)}}
  if(room){room.onWatch=data=>{if(spec){s.restoreSnapshot(data.snap);stage=data.stage;setWatchStage(data.stage);palettes=data.palettes;history=data.events;cameraView=camera.sample(s.state);ticker.current.update(s.state,history.filter(e=>e.tick>s.state.tick-6))}};room.onEmoji=value=>{setEmoji(value);setTimeout(()=>{if(!stopped)setEmoji('')},1200)}
  room.onStatus=value=>{setNetwork(value);if(value.includes('disconnected'))setPause(true)}
@@ -112,6 +112,7 @@ export function Battle({config:q,room,home,swap,again,next,ladder}:{config:Setup
   for(const i of [0,1] as const){const curHp=s.state.fighters[i].hp;trailHp.current[i]=trailHp.current[i]>curHp?Math.max(curHp,trailHp.current[i]-Math.max(1,(trailHp.current[i]-curHp)*.08)):curHp}
   renderer?.paint(frame());priorTick=s.state.tick
  }if(now-ui>45){ui=now;update(v=>v+1)}raf=requestAnimationFrame(loop)}
+ void Promise.all([sound.hydrateFighterVoices(q.ids[0]),sound.hydrateFighterVoices(q.ids[1])])
  void arena(host.current!,frame()).then(r=>{if(stopped){r.dispose();return}renderer=r;setIntro(false);sound.cue('Lights Camera Kottukondi',0,0);showAnchor('SHOWTIME!','Lights... Camera... KOTTUKONDI!');raf=requestAnimationFrame(loop)}).catch(err=>{if(!stopped)setNetwork(String(err))})
  window.addEventListener('keydown',key);window.addEventListener('keyup',key);window.addEventListener('blur',blur)
  return ()=>{stopped=true;clearTimeout(anchorTimer.current);cancelAnimationFrame(raf);renderer?.dispose();window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);window.removeEventListener('blur',blur);if(room){room.onPacket=undefined;room.onWatch=undefined;room.onEmoji=undefined}}

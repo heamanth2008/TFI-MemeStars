@@ -58,6 +58,8 @@ export type MoveId =
   | 'flurry'
   | 'punch'
   | 'kick'
+  | 'jumpPunch'
+  | 'jumpKick'
   | 'grab'
   | 'forwardPunch'
   | 'forwardKick'

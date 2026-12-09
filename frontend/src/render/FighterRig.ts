@@ -1,5 +1,6 @@
 import {profile,roster} from '../engine/RosterData'
 import type {FaceExpression,FighterId,FighterStateSnapshot} from '../engine/Types'
+import {FIGHTER_VISUALS} from './FighterVisuals'
 import {memeFaces} from './MemeFaceManager'
 export type Ink=CanvasRenderingContext2D|OffscreenCanvasRenderingContext2D
 export const faces=['NEUTRAL_SWAG','DETERMINED_RAGE','SHOCKED_EYEPOP','CONFUSED_CRYING','SMUG_SARCASTIC','KNOCKOUT_DERP'] as const
@@ -30,7 +31,6 @@ export function expression(f:FighterStateSnapshot):Face{
  if(f.move)return memeExpressionToFace(profile(f,f.move).faceExpression)
  return faces[0]
 }
-const props=['⚔','✦','🪓','◉','🥄','🎙','⚔','♫','♬','🍌','▰','🍿','📣','♛','☕','📱','📣','🔴','🚲','🚁','🥛','🎬']
 export interface Pose {id:FighterId;face:Face;tick:number;action:string;move?:string|null;palette?:number;phase?:number;talking?:number;yaw?:number}
 export interface IFighterRig {draw(c:Ink,p:Pose):void}
 export const puppet:IFighterRig={draw:drawFighter}
@@ -318,7 +318,7 @@ export function drawFighter(c:Ink,p:Pose){
   }else if(i===21){
    c.fillStyle='#f8fafc';c.strokeStyle=ink;c.lineWidth=2;c.fillRect(-4,-26,12,28);c.strokeRect(-4,-26,12,28)
   }else if([5,9,11,12,14,16,17,18,19,20].includes(i)){
-   c.font='20px sans-serif';c.fillText(props[i],-8,4)
+   c.font='20px sans-serif';c.fillText(FIGHTER_VISUALS[p.id].rigGlyph,-8,4)
   }
   c.restore()
  }})
@@ -331,9 +331,4 @@ export function drawFighter(c:Ink,p:Pose){
 
 function oval(c:Ink,x:number,y:number,rx:number,ry:number,color:string,line=0){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=color;c.fill();if(line){c.lineWidth=line;c.strokeStyle='#0f172a';c.stroke()}
-}
-
-export async function loadSpineRig(json:string,atlas:string){
- const {Assets}=await import('pixi.js');const {Spine}=await import('@esotericsoftware/spine-pixi-v8')
- await Assets.load([json,atlas]);return Spine.from({skeleton:json,atlas})
 }

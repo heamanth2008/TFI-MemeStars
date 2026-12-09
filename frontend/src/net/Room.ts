@@ -15,7 +15,7 @@ export class Room{
  const pc=this.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
  pc.onicecandidate=e=>{if(e.candidate)this.signal({type:'signal',data:{candidate:e.candidate.toJSON()}})}
  pc.ondatachannel=e=>this.bind(e.channel);return pc}
- private bind(ch:RTCDataChannel){this.channel=ch;ch.onopen=()=>{this.onStatus?.('Connected');this.onReady?.();this.timer=window.setInterval(()=>this.send({type:'ping',now:performance.now()}),2000)}
+ private bind(ch:RTCDataChannel){clearInterval(this.timer);this.channel=ch;ch.onopen=()=>{this.onStatus?.('Connected');this.onReady?.();this.timer=window.setInterval(()=>this.send({type:'ping',now:performance.now()}),2000)}
  ch.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='ping')this.send({type:'pong',now:m.now});else if(m.type==='pong')this.ping=Math.round(performance.now()-m.now);else this.onPacket?.(m)}
  ch.onclose=()=>{clearInterval(this.timer);this.onStatus?.('Opponent disconnected')}}
  private async handle(m:any){if(m.type==='joined'){this.code=m.room;this.seat=m.seat;this.onStatus?.(this.seat>=2?'Spectating':'Waiting for opponent');return}

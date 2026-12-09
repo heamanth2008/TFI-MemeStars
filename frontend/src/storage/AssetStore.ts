@@ -54,9 +54,12 @@ export function writePref(legacyKey: string, nextKey: string, value: string): vo
   }
 }
 
+let dbPromise: Promise<IDBDatabase | null> | null = null
+
 function openDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') return Promise.resolve(null)
-  return new Promise((resolve) => {
+  if (dbPromise) return dbPromise
+  dbPromise = new Promise((resolve) => {
     try {
       const req = indexedDB.open(DB_NAME, DB_VERSION)
       req.onupgradeneeded = () => {
@@ -64,12 +67,31 @@ function openDb(): Promise<IDBDatabase | null> {
         if (!db.objectStoreNames.contains(FACE_STORE)) db.createObjectStore(FACE_STORE)
         if (!db.objectStoreNames.contains(VOICE_STORE)) db.createObjectStore(VOICE_STORE)
       }
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => resolve(null)
+      req.onsuccess = () => {
+        const db = req.result
+        db.onversionchange = () => {
+          db.close()
+          dbPromise = null
+        }
+        db.onclose = () => {
+          dbPromise = null
+        }
+        resolve(db)
+      }
+      req.onerror = () => {
+        dbPromise = null
+        resolve(null)
+      }
+      req.onblocked = () => {
+        dbPromise = null
+        resolve(null)
+      }
     } catch {
+      dbPromise = null
       resolve(null)
     }
   })
+  return dbPromise
 }
 
 async function putRecord(storeName: string, key: string, value: StoredAsset): Promise<void> {

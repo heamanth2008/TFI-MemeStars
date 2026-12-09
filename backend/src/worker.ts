@@ -141,6 +141,9 @@ export class LeaderboardStore extends DurableObject<Env> {
     const all = this.ctx.storage.sql
       .exec<{ id: number }>('SELECT id FROM scores ORDER BY score DESC, id ASC LIMIT 50')
       .toArray()
+    this.ctx.storage.sql.exec(
+      'DELETE FROM scores WHERE id NOT IN (SELECT id FROM scores ORDER BY score DESC, id ASC LIMIT 50)',
+    )
     const idx = all.findIndex((r) => r.id === row.id)
     return { rank: idx >= 0 ? idx + 1 : 0 }
   }
@@ -183,9 +186,11 @@ export default {
           const raw = await request.text()
           if (raw.length > 2048) return Response.json({ error: 'Entry too large' }, { status: 413 })
           const entry = JSON.parse(raw) as Partial<LeaderboardEntry>
+          const cleanName = typeof entry.displayName === 'string' ? entry.displayName.trim().slice(0, 32) : ''
+          const cleanFighter = typeof entry.fighterId === 'string' ? entry.fighterId.trim().slice(0, 40) : ''
           if (
-            typeof entry.displayName !== 'string' ||
-            typeof entry.fighterId !== 'string' ||
+            !cleanName ||
+            !cleanFighter ||
             typeof entry.score !== 'number' ||
             !Number.isSafeInteger(entry.score) ||
             entry.score < 0 ||
@@ -194,8 +199,8 @@ export default {
             return Response.json({ error: 'Invalid score' }, { status: 400 })
           }
           const res = await store.submit({
-            displayName: entry.displayName.trim().slice(0, 32),
-            fighterId: entry.fighterId.slice(0, 40),
+            displayName: cleanName,
+            fighterId: cleanFighter,
             score: entry.score,
           })
           return Response.json(res, { status: 201 })

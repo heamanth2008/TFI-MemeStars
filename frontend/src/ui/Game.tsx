@@ -15,6 +15,17 @@ import {readPref,writePref} from '../storage/AssetStore'
 
 type Screen='Arcade'|'Cast'|'Battle'|'Gallery'|'Rooms'|'Scores'|'First Look'|'RigDebug'
 const initial:Setup={mode:'Quick Fight',ids:[ids[0],ids[1]],stage:8,level:1,simple:true,palettes:[0,0],timer:60,seed:1}
+function sanitizeSetup(raw:unknown,fallback:Setup):Setup|null{
+ if(!raw||typeof raw!=='object')return null
+ const c=raw as Record<string,unknown>
+ if(!Array.isArray(c.ids)||c.ids.length!==2||!ids.includes(c.ids[0] as FighterId)||!ids.includes(c.ids[1] as FighterId))return null
+ const stage=typeof c.stage==='number'&&Number.isInteger(c.stage)&&c.stage>=0&&c.stage<stages.length?c.stage:fallback.stage
+ const timer=c.timer===60||c.timer===99||c.timer==='Infinite'?c.timer:fallback.timer
+ const p0=Array.isArray(c.palettes)&&typeof c.palettes[0]==='number'?Math.max(0,Math.min(3,c.palettes[0]|0)):0
+ const p1=Array.isArray(c.palettes)&&typeof c.palettes[1]==='number'?Math.max(0,Math.min(3,c.palettes[1]|0)):0
+ const seed=typeof c.seed==='number'&&Number.isFinite(c.seed)?(c.seed>>>0):fallback.seed
+ return {...fallback,mode:'Online Room',ids:[c.ids[0] as FighterId,c.ids[1] as FighterId],stage,timer,palettes:[p0,p1],seed}
+}
 
 function firstLookTagline(a:FighterId,b:FighterId){
  const lines:Record<string,string>={
@@ -63,8 +74,9 @@ export function Game(){
 
  useEffect(()=>{
   const onInstall=(e:Event)=>{e.preventDefault();installPrompt.current=e}
+  const unsubSound=sound.subscribe(()=>mute(sound.muted))
   window.addEventListener('beforeinstallprompt',onInstall)
-  return ()=>{window.removeEventListener('beforeinstallprompt',onInstall);room.current?.close();clearTimeout(firstLook.current)}
+  return ()=>{unsubSound();window.removeEventListener('beforeinstallprompt',onInstall);room.current?.close();clearTimeout(firstLook.current)}
  },[])
 
  function leave(to:Screen){clearTimeout(firstLook.current);if(room.current){room.current.onStatus=undefined;room.current.close();room.current=undefined}setScreen(to);setShare('');setStatus('');setLine('')}
@@ -115,6 +127,7 @@ export function Game(){
   const nextPal:[number,number]=[...q.palettes]
   if(nextPal[targetSlot]>=roster[id].skins.length)nextPal[targetSlot]=0
   setQ({...q,ids:nextIds,palettes:nextPal});setLine(roster[id].taunt)
+  void sound.hydrateFighterVoices(id)
  }
  function cycleSkin(targetSlot:0|1){
   const id=q.ids[targetSlot]
@@ -128,20 +141,21 @@ export function Game(){
   setInstallTip('Use your browser menu → "Install TFI MemeStars" or "Add to Home Screen" to play full-screen offline!')
  }
  function openRoom(type:'create'|'join'|'watch'){
+  clearTimeout(firstLook.current)
   room.current?.close();void sound.start();setStatus('Connecting…');setShare('')
   const r=room.current=new Room(type,code)
   r.onStatus=s=>{setStatus(s);if(r.code){setCode(r.code);setShare(location.origin+'/?room='+r.code)};if(s==='Spectating'){setQ({...initial,mode:'Online Room'});setScreen('Battle');restart(n=>n+1)}}
   r.onReady=()=>{if(r.seat===1)r.send({type:'cast',id:q.ids[0],palette:q.palettes[0]})}
   r.onPacket=m=>{
    if(m.type==='cast'&&r.seat===0){const cfg:Setup={...q,mode:'Online Room',ids:[q.ids[0],ids.includes(m.id)?m.id:ids[1]],palettes:[q.palettes[0],Math.max(0,Math.min(3,m.palette|0))],seed:Date.now()>>>0};r.send({type:'setup',cfg});play(cfg)}
-   if(m.type==='setup'&&r.seat===1)play(m.cfg)
+   if(m.type==='setup'&&r.seat===1){const safe=sanitizeSetup(m.cfg,q);if(safe)play(safe);else{setStatus('Invalid room setup received');r.close()}}
   }
  }
  function openScores(){leave('Scores');setScoreError('');fetch('/api/leaderboard').then(r=>r.json()).then(setScores).catch(()=>setScoreError('Leaderboard unavailable'))}
  const isLobby=screen==='Arcade'
 
  return <>
- {!isLobby&&<header className="site-head"><button className="brand" onClick={()=>leave('Arcade')}><span className="brand-icon"><Icon name="ticket"/></span><strong>TFI <em>MEMESTARS</em></strong></button><nav>{(['Arcade','Cast','Gallery'] as const).map(n=><button className={(screen===n?'active':'')} key={n} onClick={()=>{if(n==='Cast'){setQ({...q,mode:'Quick Fight'});setSlot(0)}leave(n)}}>{n==='Arcade'?'Lobby':n==='Gallery'?'Soundboard':n}</button>)}<button className={screen==='Scores'?'active':''} onClick={openScores}>Leaderboard</button></nav><div className="head-tools"><button className="mute" onClick={()=>setStudioOpen(true)}>Meme Studio</button><button className="mute" onClick={()=>setSettingsOpen(true)}>Settings</button><button className="mute" aria-label={muted?'Unmute sound':'Mute sound'} onClick={()=>{sound.muted=!muted;mute(!muted);void sound.start()}}><Icon name="sound"/><span>{muted?'Off':'On'}</span></button></div></header>}
+ {!isLobby&&<header className="site-head"><button className="brand" onClick={()=>leave('Arcade')}><span className="brand-icon"><Icon name="ticket"/></span><strong>TFI <em>MEMESTARS</em></strong></button><nav>{(['Arcade','Cast','Gallery'] as const).map(n=><button className={(screen===n?'active':'')} key={n} onClick={()=>{if(n==='Cast'){setQ({...q,mode:'Quick Fight'});setSlot(0)}leave(n)}}>{n==='Arcade'?'Lobby':n==='Gallery'?'Soundboard':n}</button>)}<button className={screen==='Scores'?'active':''} onClick={openScores}>Leaderboard</button></nav><div className="head-tools"><button className="mute" onClick={()=>setStudioOpen(true)}>Meme Studio</button><button className="mute" onClick={()=>setSettingsOpen(true)}>Settings</button><button className="mute" aria-label={muted?'Unmute sound':'Mute sound'} onClick={()=>{sound.setMuted(!muted);void sound.start()}}><Icon name="sound"/><span>{muted?'Off':'On'}</span></button></div></header>}
 
  <main className={isLobby?'lobby-main':''}>
  {screen==='Arcade'&&<Home
@@ -163,7 +177,7 @@ export function Game(){
   onOpenStyles={()=>setStylesOpen(true)}
   onInstallApp={()=>void handleInstall()}
   muted={muted}
-  onToggleMute={()=>{sound.muted=!muted;mute(!muted);void sound.start()}}
+  onToggleMute={()=>{sound.setMuted(!muted);void sound.start()}}
  />}
 
  {screen==='Cast'&&<><div className="section-head"><div><small>{q.mode.toUpperCase()}</small><h1>Cast selection</h1></div><button className="primary" onClick={()=>{void sound.start();launch()}}>Start fight　▶</button></div><div className="casting"><div className="cast-grid">{ids.map(id=><button className={'cast-card '+(q.ids[slot]===id?'chosen':'')} key={id} onMouseEnter={()=>{setHoveredId(id);setLine(roster[id].taunt);void sound.start().then(()=>sound.cue(roster[id].taunt)).catch(()=>{})}} onMouseLeave={()=>setHoveredId(null)} onClick={()=>changeFighter(id)}><Portrait id={id} poster face={hoveredId===id||q.ids[slot]===id?'DETERMINED_RAGE':'NEUTRAL_SWAG'}/><strong>{roster[id].name}</strong><small>{roster[id].hp} HP · {roster[id].chapter===2?'CH2 NETA':roster[id].chapter==='boss'?'BOSS':'CH1 STAR'}</small></button>)}</div><aside><small>FIGHT CARD</small><h2>{selected.name}</h2><p>{selected.style}</p><div className="actions">{[0,1].map(i=><button aria-pressed={i===slot} key={i} onClick={()=>setSlot(i as 0|1)}>{i?'Opponent':'Your fighter'}</button>)}</div><label>Player name<input maxLength={24} placeholder={roster[q.ids[0]].name} value={playerName} onChange={e=>{setPlayerName(e.target.value);writePref('fight-name','memestars-name',e.target.value)}}/></label><label>Costume ({selected.skins[q.palettes[slot]]??selected.skins[0]})<select value={q.palettes[slot]} onChange={e=>{const p:[number,number]=[...q.palettes];p[slot]=+e.target.value;setQ({...q,palettes:p})}}>{selected.skins.map((skin,idx)=><option key={skin} value={idx}>{skin}</option>)}</select></label><label>Arena<select value={q.stage} onChange={e=>setQ({...q,stage:+e.target.value})}>{stages.map((s,i)=><option key={s[0]} value={i}>{s[1]} · {s[2]}</option>)}</select></label><label>Difficulty<select value={q.level} onChange={e=>setQ({...q,level:+e.target.value})}>{difficulties.map((d,i)=><option key={d} value={i}>{d}</option>)}</select></label><label>Round timer<select value={q.timer} onChange={e=>setQ({...q,timer:e.target.value==='Infinite'?'Infinite':Number(e.target.value) as 60|99})}>{[60,99,'Infinite'].map(v=><option key={v}>{v}</option>)}</select></label><label><input type="checkbox" checked={q.simple} onChange={e=>setQ({...q,simple:e.target.checked})}/> One-button specials</label><p>{line}</p><b>Specials</b><ul>{selected.specials.map(x=><li key={x}>{x}</li>)}</ul></aside></div></>}

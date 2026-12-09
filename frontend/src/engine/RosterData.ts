@@ -181,6 +181,8 @@ const voiceSpecs:Record<FighterId,Record<'forwardKick'|'downPunch'|'downKick'|'e
   super:{voiceKey:'bandla_super',subtitleText:'AADHI THAPPA?! INDUSTRY BLOCKBUSTER!',faceExpression:'attack'},
  },
 }
+const SUPER_COUNTS:Partial<Record<FighterId,number>>={kill_bill_pandu:13,simham_babai:4,pushpa_raju:5,deadpan_babu:1,tiger_chari:16,power_gabbar:8,mahishmati_rebel:4,megaboss_indra:5,mass_khiladi:7,burning_star_sampoo:3,techie_kishore:9,boondi_sunil:8,boss_director_spoof:4,boss_box_office_titan:5,farmhouse_boss:6,global_techie:5,dhammu_chief:5,button_master:4,vision_senior:5,peace_apostle:6,paalammina_star:5,blade_bhakth:6}
+const PUNCH_STARTUPS:Partial<Record<FighterId,number>>={simham_babai:5,mahishmati_rebel:6,megaboss_indra:5,mass_khiladi:3,burning_star_sampoo:5,boss_director_spoof:5,boss_box_office_titan:6,farmhouse_boss:5,button_master:5}
 export const deputyTauntVoice:VoiceSpec={voiceKey:'gabbar_taunt_deputy',subtitleText:'Question Chestha! Pithapuram Style!',faceExpression:'smug'}
 export const roster=Object.fromEntries(ids.map((id,i)=>{
  const data=cast[i],meta=FIGHTER_META[id],pat=FIGHTER_PATTERNS[id]
@@ -189,16 +191,16 @@ export const roster=Object.fromEntries(ids.map((id,i)=>{
  for(const key of Object.keys(moves) as MoveId[]){
  const base=moves[key],index=['forwardKick','downPunch','downKick'].indexOf(key)
  const behavior=key==='sweep'?'sweep':key==='flurry'?'multi':key==='ex'?pat[0]:index>=0?pat[index]:key==='super'?'finale':'strike'
- const count=key==='super'?([13,4,5,1,16,8,4,5,7,3,9,8,4,5,6,5,5,4,5,6,5,6][i]??5):behavior==='pellets'||behavior==='multi'?(i===11&&key==='downKick'?4:5):behavior==='catapult'||behavior==='pillars'||behavior==='arcTrap'?3:behavior==='boomerang'&&key==='ex'?2:key==='ex'&&[0,3,15,20].includes(i)?3:behavior==='wave'&&key==='ex'&&i===7?4:1
+ const count=key==='super'?(SUPER_COUNTS[id]??5):behavior==='pellets'||behavior==='multi'?(id==='boondi_sunil'&&key==='downKick'?4:5):behavior==='catapult'||behavior==='pillars'||behavior==='arcTrap'?3:behavior==='boomerang'&&key==='ex'?2:key==='ex'&&['kill_bill_pandu','deadpan_babu','global_techie','paalammina_star'].includes(id)?3:behavior==='wave'&&key==='ex'&&id==='megaboss_indra'?4:1
  const delivery=PROJECTILE_BEHAVIORS.has(behavior)?'projectile':behavior==='trap'?'trap':key==='grab'?'throw':'strike'
- const title=key==='super'?data.ultimate:key==='ex'?'EX '+data.specials[0]:index>=0?data.specials[index]:(data.normals.find(l=>l.startsWith(({punch:'J',kick:'K',grab:'I',forwardPunch:'→'} as Record<string,string>)[key]))||key).split(':').slice(-1)[0].trim()
+ const title=key==='super'?data.ultimate:key==='ex'?'EX '+data.specials[0]:key==='jumpPunch'?'Jumping Punch':key==='jumpKick'?'Jumping Kick':index>=0?data.specials[index]:(data.normals.find(l=>l.startsWith(({punch:'J',kick:'K',grab:'I',forwardPunch:'→'} as Record<string,string>)[key]))||key).split(':').slice(-1)[0].trim()
  const specialVoice=(key==='forwardKick'||key==='downPunch'||key==='downKick'||key==='ex'||key==='super')?vs[key]:null
- const punchStartup=[4,5,4,4,4,4,6,5,3,5,4,4,5,6,5,4,4,5,4,4,4,4][i]??4
- book[key]={...base,pushback:count>1?2:key==='punch'&&i===1?27:base.pushback,id:key,behavior,count,title,delivery,voiceCue:title,damage:key==='super'?Math.ceil(260/count):count>1?Math.ceil(95/count):base.damage,
- startup:key==='punch'?punchStartup:key==='kick'&&i===1?9:behavior==='stance'?15:behavior==='heal'?24:base.startup,
+ const punchStartup=PUNCH_STARTUPS[id]??4
+ book[key]={...base,pushback:count>1?2:key==='punch'&&id==='simham_babai'?27:base.pushback,id:key,behavior,count,title,delivery,voiceCue:title,damage:key==='super'?Math.ceil(260/count):count>1?Math.ceil(95/count):base.damage,
+ startup:key==='punch'?punchStartup:key==='kick'&&id==='simham_babai'?9:behavior==='stance'?15:behavior==='heal'?24:base.startup,
  active:behavior==='counter'?18:['dodge','reflect','teleCounter','shield'].includes(behavior)?14:delivery==='strike'&&count>1?count*3:base.active,
- hitboxes:base.hitboxes.map(b=>({...b,w:key==='super'?380:behavior==='charge'?155:b.w})),hasArmor:(key==='forwardPunch'&&i===1)||(key==='ex'&&i===6)||(id==='farmhouse_boss'&&key==='forwardKick'),
- isLow:behavior==='sweep'||behavior==='slide'||behavior==='trap'||behavior==='pillars',isOverhead:behavior==='overhead',launchVelocity:behavior==='uppercut'?17:key==='ex'&&i===1?24:base.launchVelocity,comicWord:key==='ex'?'BAM!':key==='downPunch'?'KOTTA!':key==='downKick'?(i%2?'BAM!':'KOTTA!'):base.comicWord,
+ hitboxes:base.hitboxes.map(b=>({...b,w:key==='super'?380:behavior==='charge'?155:b.w})),hasArmor:(key==='forwardPunch'&&id==='simham_babai')||(key==='ex'&&id==='mahishmati_rebel')||(id==='farmhouse_boss'&&key==='forwardKick'),
+ isLow:behavior==='sweep'||behavior==='slide'||behavior==='trap'||behavior==='pillars',isOverhead:behavior==='overhead'||base.isOverhead,launchVelocity:behavior==='uppercut'?17:key==='ex'&&id==='simham_babai'?24:base.launchVelocity,comicWord:key==='ex'?'BAM!':key==='downPunch'?'KOTTA!':key==='downKick'?(i%2?'BAM!':'KOTTA!'):base.comicWord,
  isSpecialOrSuper:Boolean(specialVoice),voiceKey:specialVoice?specialVoice.voiceKey:`${id}_${key}`,subtitleText:specialVoice?specialVoice.subtitleText:'',faceExpression:specialVoice?specialVoice.faceExpression:key==='grab'?'smug':'attack'}
  }
  const tauntVoice={...vs.taunt,durationFrames:75}

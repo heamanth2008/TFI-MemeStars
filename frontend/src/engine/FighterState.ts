@@ -91,6 +91,14 @@ export const moves: Record<MoveId, MoveDefinition> = {
   flurry:strike('flurry',1,15,12,23,170,10,{comicWord:'NANNU KOTTARU ENTI?!'}),
   punch: strike('punch', 4, 3, 8, 40, 85, 3, { hitstun: 17 }),
   kick: strike('kick', 7, 4, 13, 65, 104, 6, { comicWord: 'TAP!' }),
+  jumpPunch: strike('jumpPunch', 5, 6, 10, 55, 86, 6, {
+    isOverhead: true,
+    comicWord: 'DHADA!',
+  }),
+  jumpKick: strike('jumpKick', 7, 8, 12, 70, 102, 6, {
+    isOverhead: true,
+    comicWord: 'TAP!',
+  }),
   grab: strike('grab', 4, 2, 16, 85, 50, 10, {
     delivery: 'throw',
     comicWord: 'DHADA!',

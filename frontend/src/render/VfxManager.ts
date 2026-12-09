@@ -1,7 +1,7 @@
 import {drawFighter,type Ink} from './FighterRig'
+import {FIGHTER_VISUALS,type Prop} from './FighterVisuals'
 import {roster} from '../engine/RosterData'
 import type {FighterId,GameEvent,MatchSnapshot} from '../engine/Types'
-type Prop='chair'|'car'|'log'|'rifle'|'mace'|'mic'|'pillar'|'veena'|'auto'|'banana'|'printer'|'pot'|'slate'|'reel'|'axe'|'bag'|'note'|'ladle'|'bull'|'chappal'
 const propPaths:Record<Prop,[string,string][]> = {
  chair:[['M-23 -30 H16 V0 H-23Z','#bf8753'],['M-23 -25 L14 -5 M14 -26 -22 -4','none'],['M-26 4 H23 V9 H-26Z','#c9955d'],['M-20 9 L13 44 M17 9 -18 44 M-20 -33 V5 M17 -32 V6','none']],
  car:[['M-49 16 L-49 -7 -34 -29 21 -29 35 -10 51 -6 51 16Z','#c2473f'],['M-31 -23 H-7 V-9 H-39Z M0 -23 H17 L27 -9 H0Z','#98c5be'],['M-43 16 A11 11 0 1 0 -21 16 A11 11 0 1 0 -43 16 M16 16 A11 11 0 1 0 38 16 A11 11 0 1 0 16 16','#312c33']],
@@ -26,9 +26,7 @@ const propPaths:Record<Prop,[string,string][]> = {
 }
 const paths=new Map<string,Path2D>()
 export function prop(c:Ink,kind:Prop,x:number,y:number,size:number,angle=0){c.save();c.translate(x,y);c.scale(size,size);c.rotate(angle);c.lineJoin='round';c.lineCap='round';c.lineWidth=3;c.strokeStyle='#392b32';for(const [d,color] of propPaths[kind]){let p=paths.get(d);if(!p){p=new Path2D(d);paths.set(d,p)}if(color!=='none'){c.fillStyle=color;c.fill(p)}c.stroke(p)}c.restore()}
-const finale:Prop[]=['chair','car','log','rifle','mace','mic','pillar','veena','auto','banana','printer','pot','slate','reel','pot','printer','car','note','reel','auto','pot','slate']
-const special:Prop[]=['bag','car','axe','rifle','ladle','mic','bull','veena','auto','banana','printer','pot','slate','reel','pot','printer','car','note','reel','auto','pot','slate']
-export function specialProp(c:Ink,id:FighterId,x:number,y:number,size:number,a:number){prop(c,special[roster[id].index],x,y,size,a)}
+export function specialProp(c:Ink,id:FighterId,x:number,y:number,size:number,a:number){prop(c,FIGHTER_VISUALS[id].specialProp,x,y,size,a)}
 export function sceneryGags(c:Ink,s:MatchSnapshot,stage:number,events:GameEvent[],tick:number){
  const hit=events.findLast(e=>e.type==='hit'),superEvent=events.findLast(e=>e.type==='super'),age=tick-(hit?.tick??-1000)
  if(stage===0){for(const [i,f] of s.fighters.entries()){c.save();c.globalAlpha=.78;c.translate(i?1120:178,478);c.scale(i?-1.1:1.1,1.1);drawFighter(c,{id:f.id,tick:0,action:'TAUNT',face:'SMUG_SARCASTIC'});c.restore()}
@@ -48,10 +46,10 @@ export function finishFx(c:Ink,s:MatchSnapshot,events:GameEvent[],x:(n:number)=>
  c.fillStyle=r.color;c.fillRect(-196,-103,392,191);c.strokeStyle='#f7dc98';c.lineWidth=5;c.strokeRect(-190,-98,380,180)
  c.save();c.beginPath();c.rect(-190,-97,380,180);c.clip();c.translate(-112,182);c.scale(1.75,1.75);drawFighter(c,{id:f.id,face:'DETERMINED_RAGE',action:'TAUNT',tick:t});c.restore();c.fillStyle='#fff1cc';c.textAlign='center';c.font='bold italic 23px Georgia';c.fillText(r.name,52,26,220);c.restore()}
  if(live>=0&&f.mode==='SUPER_ACTIVE'){
- const p=Math.min(1,f.age/(r.moves.super.startup+r.moves.super.active)),att=x(f.x),id=r.index
- const count=[1,3,5,1,2,4,2,3,2,1,9,5,2,4][id]
+ const p=Math.min(1,f.age/(r.moves.super.startup+r.moves.super.active)),att=x(f.x),id=r.index,vis=FIGHTER_VISUALS[f.id]
+ const count=vis.finaleCount
  for(let j=0;j<count;j++){const progress=(p+j/count)%1,px=att+(target-att)*progress+Math.sin(j)*32,py=330-100*Math.sin(progress*Math.PI)+65*progress
- prop(c,finale[id],px,py,1.1+.6*p,(id===3?-.15:p*3+j*.4))}
+ prop(c,vis.finaleProp,px,py,1.1+.6*p,(id===3?-.15:p*3+j*.4))}
  if(id===3||id===9){c.strokeStyle=id===3?'#ffdb69':'#fb67c9';c.lineWidth=8;c.beginPath();c.moveTo(att,414);c.lineTo(target,336);c.stroke()}
  if(id===7||id===1){for(let j=0;j<3;j++){c.strokeStyle='#ffda76aa';c.lineWidth=6;c.beginPath();c.ellipse(target,557,35+(t*4+j*50)%170,12+j*5,0,0,7);c.stroke()}}
  if(id===10||id===9){c.fillStyle='#fff1ce';c.textAlign='center';c.font='bold 18px monospace';c.fillText(id===10?'SENT TO HR!':'BUDGET EXCEEDED',target,279)}

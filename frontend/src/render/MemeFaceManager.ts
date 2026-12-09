@@ -125,15 +125,19 @@ class MemeFaceManagerImpl {
       const stored = await AssetStore.loadFace(fighterId, expression)
       if (stored?.blob) {
         const url = URL.createObjectURL(stored.blob)
-        const img = await loadImage(url)
-        const sticker = buildComicSticker(img)
-        this.cache.set(k, {
-          sticker,
-          previewUrl: url,
-          source: 'custom',
-          fileName: stored.fileName,
-        })
-        return
+        try {
+          const img = await loadImage(url)
+          const sticker = buildComicSticker(img)
+          this.cache.set(k, {
+            sticker,
+            previewUrl: url,
+            source: 'custom',
+            fileName: stored.fileName,
+          })
+          return
+        } catch {
+          URL.revokeObjectURL(url)
+        }
       }
     } catch {
       // Fall through to static asset

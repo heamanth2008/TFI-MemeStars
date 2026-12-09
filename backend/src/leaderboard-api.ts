@@ -74,14 +74,14 @@ export async function api(req:IncomingMessage,res:ServerResponse){
  const url=req.url?.split('?')[0]
  if(url!=='/api/leaderboard'&&url!=='/api/daily')return false
  const json=(code:number,data:unknown)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(data))}
- if(url==='/api/daily'){const date=new Date().toISOString().slice(0,10);const day=createHash('sha256').update(date).digest().readUInt32LE();json(200,{date,seed:day,fighter:day%12,rival:(day%12+1+(day%11))%12,stage:day%8});return true}
+ if(url==='/api/daily'){const date=new Date().toISOString().slice(0,10);const day=createHash('sha256').update(date).digest().readUInt32BE(0);json(200,{date,seed:day,fighter:day%12,rival:(day%12+1+(day%11))%12,stage:day%11});return true}
  const storePath=getStorePath()
  await ensureLoaded(storePath)
  if(req.method==='GET'){json(200,scores);return true}
  if(req.method!=='POST'){json(405,{error:'Use GET or POST'});return true}
  try{let raw='';for await(const part of req){raw+=part;if(raw.length>2048){json(413,{error:'Entry too large'});return true}}
- const entry=JSON.parse(raw);if(typeof entry.displayName!=='string'||typeof entry.fighterId!=='string'||!Number.isSafeInteger(entry.score)||entry.score<0||entry.score>100000){json(400,{error:'Invalid score'});return true}
- const inserted:LeaderboardEntry={displayName:entry.displayName.trim().slice(0,32),fighterId:entry.fighterId.slice(0,40),score:entry.score}
+ const entry=JSON.parse(raw);const cleanName=typeof entry.displayName==='string'?entry.displayName.trim().slice(0,32):'';if(!cleanName||typeof entry.fighterId!=='string'||!entry.fighterId.trim()||!Number.isSafeInteger(entry.score)||entry.score<0||entry.score>100000){json(400,{error:'Invalid score'});return true}
+ const inserted:LeaderboardEntry={displayName:cleanName,fighterId:entry.fighterId.trim().slice(0,40),score:entry.score}
  scores.push(inserted);scores.sort((a,b)=>b.score-a.score);scores.splice(50)
  const rank=scores.indexOf(inserted)+1
  await saveScores(storePath)
