@@ -1,6 +1,6 @@
 [
   {
-    "name": "Ledger Lallu",
+    "name": "Brahmanandam - Kill Bill Pandu",
     "stats": "HP 950 | Speed Fast | Weight Light | Difficulty ★★☆☆☆",
     "style": "Comedic Trickster / Counter-Puncher / High-Mobility Zoner",
     "specials": [
@@ -22,7 +22,7 @@
     "intro": "\"Ledger Lallu! Frustration at peak!\""
   },
   {
-    "name": "Granite Gopal",
+    "name": "Balayya - Mansion House Babai",
     "stats": "HP 1200 (Highest in roster) | Speed Slow-Medium | Weight Heavy | Difficulty ★★☆☆☆",
     "style": "Heavy Juggernaut / Armor Brawler / High-Damage Grappler",
     "specials": [
@@ -43,7 +43,7 @@
     "intro": "\"Don't trouble the trouble! If you trouble the trouble, trouble troubles you!\""
   },
   {
-    "name": "Orchard Outrider",
+    "name": "Allu Arjun - Pushpa Thaggedhe Le",
     "stats": "HP 1000 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "Agile Rushdown / Mix-Up Fighter",
     "specials": [
@@ -64,7 +64,7 @@
     "intro": "\"Hey kid... this is my turf!\""
   },
   {
-    "name": "Quiet Quartermaster",
+    "name": "Mahesh Babu - Message Bob",
     "stats": "HP 980 | Speed Medium-Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "Precision Zoner / Bullet-Time Punisher",
     "specials": [
@@ -85,7 +85,7 @@
     "intro": "\"Thought you needed a gun... but you needed a bullet!\""
   },
   {
-    "name": "Tiffin Tempest",
+    "name": "Jr NTR - Pulihora Chari",
     "stats": "HP 1020 | Speed Medium-Fast | Weight Medium | Difficulty ★★★★☆",
     "style": "Stance Switcher (Switches between hilarious Priest & ferocious Rage)",
     "specials": [
@@ -105,7 +105,7 @@
     "intro": "\"Oh no! This fight, this chaos!\""
   },
   {
-    "name": "Meter Maharaja",
+    "name": "Pawan Kalyan - Cheppanu Brother",
     "stats": "HP 1000 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "Unpredictable Mix-up / Swagger Counter Fighter",
     "specials": [
@@ -125,7 +125,7 @@
     "intro": "\"My style is different!\""
   },
   {
-    "name": "Rivet Rani",
+    "name": "Prabhas - Mahishmati Darling",
     "stats": "HP 1150 | Speed Medium-Slow | Weight Heavy | Difficulty ★★☆☆☆",
     "style": "Long-Range Weapon Bruiser / Armor Heavy",
     "specials": [
@@ -146,7 +146,7 @@
     "intro": "\"One step forward... one step back...\""
   },
   {
-    "name": "Monsoon Marshal",
+    "name": "Chiranjeevi - Veena Step Boss",
     "stats": "HP 1040 | Speed Medium | Weight Medium | Difficulty ★★☆☆☆",
     "style": "Rhythm-Strike Zoner / Crowd-Hype Fighter",
     "specials": [
@@ -166,7 +166,7 @@
     "intro": "\"The Marshal is Back!\""
   },
   {
-    "name": "Carnival Comet",
+    "name": "Ravi Teja - Jinthatha Khiladi",
     "stats": "HP 960 | Speed Very Fast | Weight Light-Medium | Difficulty ★★★☆☆",
     "style": "Hyper-Fast Rushdown / Pressure Monster",
     "specials": [
@@ -186,7 +186,7 @@
     "intro": "\"Rhythm bounce bounce!\""
   },
   {
-    "name": "Lantern Lad",
+    "name": "Sampoornesh Babu - Burning Star",
     "stats": "HP 999 | Speed Medium | Weight Floaty | Difficulty ★★☆☆☆",
     "style": "Unhinged Joke/Meta Fighter (Bizarre hitboxes, comedic self-harm/buffs, absurd VFX)",
     "specials": [
@@ -206,7 +206,7 @@
     "intro": "\"Lantern Lad! Physics can't catch me!\""
   },
   {
-    "name": "Deadline Dev",
+    "name": "Vennela Kishore - Surf Excel Biryani",
     "stats": "HP 940 | Speed Fast | Weight Light | Difficulty ★★★☆☆",
     "style": "Item-Toss Zoner / Panic Escape Artist",
     "specials": [
@@ -226,7 +226,7 @@
     "intro": "\"Zoom call running, quick finish!\""
   },
   {
-    "name": "Pocket Pavan",
+    "name": "Sunil - Boondi Potlam",
     "stats": "HP 970 | Speed Medium-Fast | Weight Light-Medium | Difficulty ★★☆☆☆",
     "style": "Slippery Evasive / Accidental Combo Fighter",
     "specials": [
@@ -246,7 +246,7 @@
     "intro": "\"Snack time? Can't catch me!\""
   },
   {
-    "name": "Retake Raja",
+    "name": "Spoof Director - Low Budget Cut",
     "stats": "HP 1100 | Speed Medium | Weight Medium | Difficulty ★★☆☆☆",
     "style": "Mimic (Copies move mechanics only, never another person's appearance or voice)",
     "specials": [
@@ -265,7 +265,7 @@
     "intro": "Retake Raja"
   },
   {
-    "name": "Ticket Titan",
+    "name": "1000 Cr Producer - Ticket Hike Titan",
     "stats": "HP 1400 | Speed Slow | Weight Super Heavy | Difficulty ★★☆☆☆",
     "style": "Armored Producer",
     "specials": [
@@ -284,7 +284,7 @@
     "intro": "Ticket Titan"
   },
   {
-    "name": "Dryland Dada",
+    "name": "KCR - Farmhouse Boss",
     "stats": "HP 1060 | Speed Medium | Weight Heavy | Difficulty ★★☆☆☆",
     "style": "Armored Counter & Sonic Monologue Strategist",
     "specials": [
@@ -305,7 +305,7 @@
     "intro": "\"Whatever anyone thinks... chill at the farmhouse!\""
   },
   {
-    "name": "Cloud Clerk",
+    "name": "KTR - Global IT Sir",
     "stats": "HP 990 | Speed Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "High-Tech Projectile & Rushdown Innovator",
     "specials": [
@@ -326,7 +326,7 @@
     "intro": "\"Welcome to Global City!\""
   },
   {
-    "name": "Drumbeat Dara",
+    "name": "Revanth Reddy - Dhammu Chief",
     "stats": "HP 1020 | Speed Fast | Weight Medium | Difficulty ★★☆☆☆",
     "style": "Relentless Rushdown & Express Transit Brawler",
     "specials": [
@@ -347,7 +347,7 @@
     "intro": "\"Drumbeat calls! Stage awaits!\""
   },
   {
-    "name": "Switchboard Shashi",
+    "name": "YS Jagan - Button Master",
     "stats": "HP 1050 | Speed Medium | Weight Heavy | Difficulty ★★☆☆☆",
     "style": "Calm Counter-Parry & Coin-Drop Zoner",
     "specials": [
@@ -368,7 +368,7 @@
     "intro": "\"I listen... I exist!\""
   },
   {
-    "name": "Prism Planner",
+    "name": "Chandrababu Naidu - Vision 2099",
     "stats": "HP 1010 | Speed Medium-Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "Hologram Shield & Turbo Cycle Striker",
     "specials": [
@@ -389,7 +389,7 @@
     "intro": "\"I am senior most! Vision forever!\""
   },
   {
-    "name": "Garden Mediator",
+    "name": "KA Paul - World Peace Helicopter",
     "stats": "HP 970 | Speed Fast | Weight Light | Difficulty ★★★☆☆",
     "style": "Chaotic Multi-Poke & Helicopter Trickster",
     "specials": [
@@ -410,7 +410,7 @@
     "intro": "\"Peace! World Peace! Stop the fight!\""
   },
   {
-    "name": "Bridge Builder Bala",
+    "name": "Malla Reddy - Paalammina Star",
     "stats": "HP 1000 | Speed Medium-Fast | Weight Medium | Difficulty ★★☆☆☆",
     "style": "Hurricane Sneeze & Buzzword Zoner",
     "specials": [
@@ -431,7 +431,7 @@
     "intro": "\"Bridge, pool... quite famous!\""
   },
   {
-    "name": "Chrome Courier",
+    "name": "Bandla Ganesh - 7 O'Clock Blade",
     "stats": "HP 980 | Speed Medium-Fast | Weight Light-Medium | Difficulty ★★☆☆☆",
     "style": "Dramatic Counter & Tear-Blast Wildcard",
     "specials": [
