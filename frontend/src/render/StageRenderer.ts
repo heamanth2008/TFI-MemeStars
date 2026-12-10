@@ -12,6 +12,33 @@ export const stages=[
  ['ap_assembly_clash','AP Assembly','Assembly Clash Hall','#38BDF8','#E0F2FE','#1E3A5F'],
  ['amaravati_cyber','Amaravati Cyber','Cyber Boulevard','#0EA5E9','#BAE6FD','#1E293B']
 ] as const
+
+const stageBitmaps=new Map<string,ImageBitmap>()
+const stageRequested=new Set<string>()
+function getStageBitmap(id:string):ImageBitmap|undefined{
+ const hit=stageBitmaps.get(id)
+ if(hit)return hit
+ if(stageRequested.has(id))return undefined
+ if(typeof fetch!=='function'||typeof createImageBitmap!=='function'||typeof location==='undefined'||location.protocol==='about:')return undefined
+ stageRequested.add(id)
+ const ext=id==='ap_assembly_clash'?'png':'jpg'
+ void fetch(`/assets/stages/${id}.${ext}`).then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).then(bmp=>{if(bmp)stageBitmaps.set(id,bmp)}).catch(()=>{})
+ return undefined
+}
+function drawPhotoCover(c:Ink,bmp:ImageBitmap,x:number,y:number,w:number,h:number,panX:number){
+ const scale=Math.max((w+80)/bmp.width,h/bmp.height)
+ const dw=bmp.width*scale,dh=bmp.height*scale
+ const dx=x+(w-dw)/2+Math.max(-40,Math.min(40,panX))
+ const dy=y+(h-dh)/2
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
+ c.drawImage(bmp,dx,dy,dw,dh)
+ const tint=c.createLinearGradient(0,y,0,y+h)
+ tint.addColorStop(0,'rgba(14,165,233,0.12)')
+ tint.addColorStop(0.7,'rgba(15,23,42,0.16)')
+ tint.addColorStop(1,'rgba(15,23,42,0.42)')
+ c.fillStyle=tint;c.fillRect(x,y,w,h)
+ c.restore()
+}
 function poly(c:Ink,p:number[],color:string){c.fillStyle=color;c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()}
 function rect(c:Ink,x:number,y:number,w:number,h:number,color:string){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function circle(c:Ink,x:number,y:number,r:number,color:string){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
@@ -47,13 +74,18 @@ function crowdSigns(c:Ink,t:number,yBase:number){
  }
 }
 export function background(c:Ink,stage:number,t:number,cam:number,impact:number,alarm:boolean,twist:boolean,highJump=false,combo=0,ko=false){
- const [,name,subtitle,sky,haze,shadow]=stages[stage]??stages[8]
+ const [id,name,subtitle,sky,haze,shadow]=stages[stage]??stages[8]
  const g=c.createLinearGradient(0,0,0,530)
  g.addColorStop(0,sky)
  g.addColorStop(.58,haze)
  g.addColorStop(1,stage===8?'#E0F2FE':stage===9?'#FEF9C3':stage===10?'#E0F2FE':haze)
  c.fillStyle=g;c.fillRect(0,0,1280,720)
 
+ const photo=getStageBitmap(id)
+ if(photo){
+  drawPhotoCover(c,photo,0,0,1280,503,-cam*.08)
+  if(stage===8){flag(c,140,470,t,'#ec4899');flag(c,660,470,t,'#0ea5e9');flag(c,1120,470,t,'#10b981');crowdSigns(c,t,488)}
+ }else{
  // Bright cool-sunlight aura & crisp solar disc
  circle(c,stage===8?640-cam*.04:1000-cam*.04,stage===8?175:165,stage===8?118:90,'#ffffff66')
  circle(c,stage===8?640-cam*.04:1000-cam*.04,stage===8?175:165,stage===8?70:54,'#fef08acc')
@@ -116,6 +148,7 @@ export function background(c:Ink,stage:number,t:number,cam:number,impact:number,
   flag(c,95,485,t,'#facc15');flag(c,1165,485,t,'#38bdf8')
  }
  c.restore()
+ }
 
  // Bright Cool 3D Perspective Arena Floor
  rect(c,0,489,1280,14,'#38bdf8')
