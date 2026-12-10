@@ -54,7 +54,7 @@ test('Chapter 2 Netas fight, Meme Studio, and new political arenas run with zero
  await expect(dialog.locator('.voice-row')).toHaveCount(6)
  await dialog.locator('.voice-row button',{hasText:'Test Play'}).first().click()
  await dialog.getByRole('button',{name:'Close'}).click()
- await page.getByRole('button',{name:/KCR - Farmhouse Boss/i}).click()
+ await page.getByRole('button',{name:/Farmhouse Boss/i}).click()
  await page.getByRole('tab',{name:/CPU FIGHT AGAINST/i}).click()
  await page.getByRole('button',{name:/Revanth Reddy - Dhammu Chief/i}).click()
  await page.getByRole('button',{name:'AMARAVATI CYBER'}).click()

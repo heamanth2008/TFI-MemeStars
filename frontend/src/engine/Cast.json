@@ -284,7 +284,7 @@
     "intro": "Ticket Titan"
   },
   {
-    "name": "KCR - Farmhouse Boss",
+    "name": "Farmhouse Boss",
     "stats": "HP 1060 | Speed Medium | Weight Heavy | Difficulty ★★☆☆☆",
     "style": "Armored Counter & Sonic Monologue Strategist",
     "specials": [
@@ -368,7 +368,7 @@
     "intro": "\"I listen... I exist!\""
   },
   {
-    "name": "Chandrababu Naidu - Vision 2099",
+    "name": "Vision 2099",
     "stats": "HP 1010 | Speed Medium-Fast | Weight Medium | Difficulty ★★★☆☆",
     "style": "Hologram Shield & Turbo Cycle Striker",
     "specials": [
@@ -410,7 +410,7 @@
     "intro": "\"Peace! World Peace! Stop the fight!\""
   },
   {
-    "name": "Malla Reddy - Paalammina Star",
+    "name": "Paalammina Star",
     "stats": "HP 1000 | Speed Medium-Fast | Weight Medium | Difficulty ★★☆☆☆",
     "style": "Hurricane Sneeze & Buzzword Zoner",
     "specials": [
@@ -431,7 +431,7 @@
     "intro": "\"Bridge, pool... quite famous!\""
   },
   {
-    "name": "Bandla Ganesh - 7 O'Clock Blade",
+    "name": "7 O'Clock Blade",
     "stats": "HP 980 | Speed Medium-Fast | Weight Light-Medium | Difficulty ★★☆☆☆",
     "style": "Dramatic Counter & Tear-Blast Wildcard",
     "specials": [
