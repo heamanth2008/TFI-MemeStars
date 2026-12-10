@@ -1,5 +1,32 @@
+import { OLD_TO_NEW } from '../engine/FighterIdMap'
+import legacyVoices from './legacyVoiceKeys.json'
+
+const voiceAliases: Readonly<Record<string, string>> = legacyVoices
+
+// The version-change transaction commits the copies and schema version together.
+function copyLegacyUploads(store: IDBObjectStore, voices: boolean) {
+  const request = store.openCursor()
+  request.onsuccess = () => {
+    const cursor = request.result
+    if (!cursor) return
+    const key = String(cursor.key)
+    const [fighter, expression] = key.split(':')
+    const destination = voices ? voiceAliases[key] :
+      Object.hasOwn(OLD_TO_NEW, fighter) ? OLD_TO_NEW[fighter] + ':' + expression : undefined
+    if (!destination || destination === key) {
+      cursor.continue()
+      return
+    }
+    const existing = store.getKey(destination)
+    existing.onsuccess = () => {
+      if (existing.result === undefined) store.add({ ...cursor.value, key: destination }, destination)
+      cursor.continue()
+    }
+  }
+}
+
 const DB_NAME = 'tfi-memestars-assets'
-const DB_VERSION = 1
+const DB_VERSION = 2
 const FACE_STORE = 'faces'
 const VOICE_STORE = 'voices'
 
@@ -62,10 +89,14 @@ function openDb(): Promise<IDBDatabase | null> {
   dbPromise = new Promise((resolve) => {
     try {
       const req = indexedDB.open(DB_NAME, DB_VERSION)
-      req.onupgradeneeded = () => {
+      req.onupgradeneeded = (event) => {
         const db = req.result
         if (!db.objectStoreNames.contains(FACE_STORE)) db.createObjectStore(FACE_STORE)
         if (!db.objectStoreNames.contains(VOICE_STORE)) db.createObjectStore(VOICE_STORE)
+        if (event.oldVersion === 1 && req.transaction) {
+          copyLegacyUploads(req.transaction.objectStore(FACE_STORE), false)
+          copyLegacyUploads(req.transaction.objectStore(VOICE_STORE), true)
+        }
       }
       req.onsuccess = () => {
         const db = req.result

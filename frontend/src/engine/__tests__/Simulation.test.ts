@@ -7,7 +7,7 @@ import type { MoveId } from '../Types'
 
 function duel() {
   const sim = new Simulation(
-    ['kill_bill_pandu', 'simham_babai'],
+    ['ledger_lallu', 'granite_gopal'],
     'Infinite',
     42,
   )
@@ -163,7 +163,7 @@ test.each([
 ] as [number, MoveId][])('entity contact consumes the entity', (mask, id) => {
   const sim = duel()
   sim.step(mask)
-  ticks(sim, moves[id].startup,mask)
+  ticks(sim, moves[id].startup, mask)
   expect(sim.state.fighters[1].hp).toBe(1200 - moves[id].damage)
   expect([...sim.state.projectiles, ...sim.state.traps]).toHaveLength(0)
 })

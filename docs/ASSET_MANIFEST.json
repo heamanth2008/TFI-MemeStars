@@ -1,0 +1,800 @@
+{
+  "generatedAt": "2026-12-10T10:27:27.343Z",
+  "totalExpected": 132,
+  "totalFound": 0,
+  "totalMissing": 132,
+  "faces": [
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/ledger_lallu/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/granite_gopal/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/orchard_outrider/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/quiet_quartermaster/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/tiffin_tempest/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/meter_maharaja/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/rivet_rani/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/monsoon_marshal/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/carnival_comet/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/lantern_lad/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/deadline_dev/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/pocket_pavan/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/retake_raja/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/ticket_titan/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/dryland_dada/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/cloud_clerk/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/drumbeat_dara/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/switchboard_shashi/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/prism_planner/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/garden_mediator/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/bridge_builder_bala/ko",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "neutral",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/neutral",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "attack",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/attack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "shocked",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/shocked",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "confused",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/confused",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "smug",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/smug",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "expression": "ko",
+      "expectedPath": "/public/assets/meme-faces/chrome_courier/ko",
+      "status": "procedural_fallback"
+    }
+  ]
+}

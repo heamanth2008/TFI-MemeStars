@@ -15,19 +15,22 @@ function resolveChannel():string|undefined{
  return undefined
 }
 
+const port = process.env.E2E_PORT || '4181'
+const baseURL = 'http://127.0.0.1:' + port
+
 export default defineConfig({
  testDir:'./e2e',
  timeout:75000,
  workers:1,
  use:{
-  baseURL:'http://127.0.0.1:4181',
+  baseURL,
   channel:resolveChannel(),
   launchOptions:{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']},
  },
  webServer:{
   command:'node backend/dist/signaling-server.js',
-  url:'http://127.0.0.1:4181',
-  env:{PORT:'4181'},
+  url:baseURL,
+  env:{PORT:port},
   reuseExistingServer:false,
  },
 })

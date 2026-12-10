@@ -1,5 +1,8 @@
 import { DurableObject } from 'cloudflare:workers'
+import { deriveDailyChallenge, VALID_FIGHTER_IDS } from './daily.js'
 import type { LeaderboardEntry } from './protocol.js'
+
+const workerPostRate = new Map<string, number>()
 
 interface RoomMeta {
   room: string
@@ -149,19 +152,6 @@ export class LeaderboardStore extends DurableObject<Env> {
   }
 }
 
-async function dailyChallenge() {
-  const date = new Date().toISOString().slice(0, 10)
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(date))
-  const day = new DataView(digest).getUint32(0, false)
-  return {
-    date,
-    seed: day,
-    fighter: day % 12,
-    rival: ((day % 12) + 1 + (day % 11)) % 12,
-    stage: day % 11,
-  }
-}
-
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
@@ -173,7 +163,7 @@ export default {
     }
 
     if (url.pathname === '/api/daily') {
-      return Response.json(await dailyChallenge())
+      return Response.json(await deriveDailyChallenge())
     }
 
     if (url.pathname === '/api/leaderboard') {
@@ -182,6 +172,12 @@ export default {
         return Response.json(await store.getTop())
       }
       if (request.method === 'POST') {
+        const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown'
+        const now = Date.now()
+        if (now - (workerPostRate.get(clientIp) ?? 0) < 2000) {
+          return Response.json({ error: 'Too many submissions' }, { status: 429 })
+        }
+        workerPostRate.set(clientIp, now)
         try {
           const raw = await request.text()
           if (raw.length > 2048) return Response.json({ error: 'Entry too large' }, { status: 413 })
@@ -190,7 +186,7 @@ export default {
           const cleanFighter = typeof entry.fighterId === 'string' ? entry.fighterId.trim().slice(0, 40) : ''
           if (
             !cleanName ||
-            !cleanFighter ||
+            !VALID_FIGHTER_IDS.has(cleanFighter) ||
             typeof entry.score !== 'number' ||
             !Number.isSafeInteger(entry.score) ||
             entry.score < 0 ||

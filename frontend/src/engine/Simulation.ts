@@ -45,7 +45,7 @@ export class Simulation {
   state: MatchSnapshot
   events: GameEvent[] = []
   constructor(
-    ids: [FighterId, FighterId] = ['kill_bill_pandu', 'simham_babai'],
+    ids: [FighterId, FighterId] = ['ledger_lallu', 'granite_gopal'],
     timer: MatchSnapshot['timer'] = 60,
     seed = 1,
     styles: [number, number] = [0, 0],
@@ -196,7 +196,7 @@ export class Simulation {
         f.age >= m.startup + m.active &&
         !!f.history.queued &&
         allowedCancels.includes(f.history.queued)
-      if (f.id === 'kill_bill_pandu' && f.move === 'sweep' && f.age >= m.startup + m.active) {
+      if (f.id === 'ledger_lallu' && f.move === 'sweep' && f.age >= m.startup + m.active) {
         enter(f, 'KNOCKDOWN', Math.max(0, m.recovery - 1))
         return false
       }
@@ -206,7 +206,7 @@ export class Simulation {
     if (f.mode === 'TAUNT') {
       if (f.age >= TAUNT_TOTAL_FRAMES) {
         meter(f, TAUNT_HYPE_GAIN)
-        const deputy = f.id === 'power_gabbar' && f.altStyle === 3
+        const deputy = f.id === 'meter_maharaja' && f.altStyle === 3
         this.emit('taunt', i, deputy ? deputyTauntVoice.subtitleText : (roster[f.id].taunt.match(/"([^"]+)"/)?.[1]??roster[f.id].taunt))
       } else if (f.age < TAUNT_LOCK_FRAMES || (!f.history.queued && !mask))
         return false
@@ -230,7 +230,7 @@ export class Simulation {
     if (queued && f.hype >= moves[queued].meterCost) {
       f.copied=null
       const foe=this.state.fighters[other(i)]
-      if(f.id==='boss_director_spoof' && (queued==='forwardKick'||queued==='ex') && foe.lastSpecial)f.copied={id:foe.id,key:foe.lastSpecial}
+      if(f.id==='retake_raja' && (queued==='forwardKick'||queued==='ex') && foe.lastSpecial)f.copied={id:foe.id,key:foe.lastSpecial}
       if(['forwardKick','downPunch','downKick'].includes(queued))f.lastSpecial=queued
       const m = profile(f,queued)
       f.armorSpent=false
@@ -270,7 +270,7 @@ export class Simulation {
     }
     if (keys.pressed & Input.Taunt && !f.y) {
       enter(f, 'TAUNT')
-      const deputy = f.id === 'power_gabbar' && f.altStyle === 3
+      const deputy = f.id === 'meter_maharaja' && f.altStyle === 3
       const tv = deputy ? deputyTauntVoice : roster[f.id].tauntVoice
       this.events.push({
         tick: this.state.tick,
@@ -311,14 +311,14 @@ export class Simulation {
     if (f.mode === 'DASH' || f.mode === 'BACKDASH')
       f.x = limit(f.x + (f.mode === 'DASH' ? 1 : -1) * f.facing * 15 * FP)
     if(f.move){const m=profile(f,f.move)
-     if(f.id==='kill_bill_pandu' && f.move==='sweep' && f.age>=m.startup && f.age<m.startup+m.active)f.x=limit(f.x+f.facing*8*FP)
-     if(f.id==='tiger_chari' && f.rage && m.behavior==='uppercut' && f.age<m.startup+2)f.x=limit(f.x+f.facing*18*FP)
+     if(f.id==='ledger_lallu' && f.move==='sweep' && f.age>=m.startup && f.age<m.startup+m.active)f.x=limit(f.x+f.facing*8*FP)
+     if(f.id==='tiffin_tempest' && f.rage && m.behavior==='uppercut' && f.age<m.startup+2)f.x=limit(f.x+f.facing*18*FP)
      if(['charge','slide','spin','multi'].includes(m.behavior||'') && f.age<=m.startup+m.active)f.x=limit(f.x+f.facing*(m.id==='ex'?22:13)*FP)
     }
     if (f.y || f.vy) {
-      if(f.id==='burning_star_sampoo'&&f.move==='kick'&&f.age<30)return
+      if(f.id==='lantern_lad'&&f.move==='kick'&&f.age<30)return
       f.y = Math.max(0, f.y + f.vy)
-      f.vy -= (f.id==='burning_star_sampoo'?11:FP) + f.juggle * 4
+      f.vy -= (f.id==='lantern_lad'?11:FP) + f.juggle * 4
       if (!f.y) {
         f.vy = 0
         f.juggle = 0
@@ -330,11 +330,11 @@ export class Simulation {
   private hurts(f: FighterStateSnapshot): Box[] {
     const m = f.move && profile(f,f.move)
     if (m && f.age < m.invulnFrames) return []
-    const dodgeDuck = f.id === 'boondi_sunil' && !!m && m.behavior === 'dodge'
+    const dodgeDuck = f.id === 'pocket_pavan' && !!m && m.behavior === 'dodge'
     return (m ? m.hurtboxes : [body]).map((b) =>
       world(
         f,
-        f.mode === 'CROUCH' || f.mode === 'BLOCK_LOW' ? { ...b, h: 90 } : (f.id==='pushpa_raju'&&f.move==='forwardPunch')||dodgeDuck?{...b,h:48}:b,
+        f.mode === 'CROUCH' || f.mode === 'BLOCK_LOW' ? { ...b, h: 90 } : (f.id==='orchard_outrider'&&f.move==='forwardPunch')||dodgeDuck?{...b,h:48}:b,
       ),
     )
   }
@@ -398,7 +398,7 @@ export class Simulation {
       const m=roster[e.source??this.state.fighters[e.owner].id].moves[e.move]
       e.x += e.vx
       e.y+=e.vy??0
-      if(!trap && m.behavior==='projectile' && (e.source??this.state.fighters[e.owner].id)==='kill_bill_pandu'){
+      if(!trap && m.behavior==='projectile' && (e.source??this.state.fighters[e.owner].id)==='ledger_lallu'){
        e.vy=(e.vy??0)-3;if(e.y<=0 && (e.bounced??0)<1){e.vy=8*FP;e.y=0;e.bounced=1}
       }
       if(!trap&&(m.behavior==='catapult'||m.behavior==='arcTrap')){e.vy=(e.vy??0)-5;if(e.y<=0){e.ttl=0;e.y=0}}
@@ -463,7 +463,7 @@ export class Simulation {
       if(!dodgeInvalid){
        if(reply.behavior==='teleCounter')b.x=limit(a.x-a.facing*58*FP)
        enter(b,'ATTACK');b.move=reply.behavior==='counter'?'flurry':'punch';b.age=roster[b.id].moves[b.move].startup;b.connected=true
-       const counterMove={...roster[b.id].moves[b.move],damage:reply.behavior==='counter'?23:65,launchVelocity:reply.behavior==='dodge'&&b.id==='boondi_sunil'?17:roster[b.id].moves[b.move].launchVelocity,comicWord:reply.behavior==='counter'?'NANNU KOTTARU ENTI?!':reply.voiceCue}
+       const counterMove={...roster[b.id].moves[b.move],damage:reply.behavior==='counter'?23:65,launchVelocity:reply.behavior==='dodge'&&b.id==='pocket_pavan'?17:roster[b.id].moves[b.move].launchVelocity,comicWord:reply.behavior==='counter'?'NANNU KOTTARU ENTI?!':reply.voiceCue}
        this.resolve({owner:target,target:owner,move:counterMove,counter:true}, true);return
       }
      }
@@ -486,7 +486,7 @@ export class Simulation {
       this.emit('block', target, 'CLINK!')
       return
     }
-    const titanPhase2 = s.round >= 2 && a.id === 'boss_box_office_titan'
+    const titanPhase2 = s.round >= 2 && a.id === 'ticket_titan'
     b.hp = Math.max(0, b.hp - damage(m.damage, b.combo, a.twist > 0 || titanPhase2))
     b.combo++
     meter(a, m.meterGain)
@@ -543,7 +543,7 @@ export class Simulation {
         f = fighter(prev.id, i)
       f.twistUsed = prev.twistUsed
       if (prev.altStyle !== undefined) f.altStyle = prev.altStyle
-      if (s.round >= 2 && f.id === 'boss_box_office_titan') {
+      if (s.round >= 2 && f.id === 'ticket_titan') {
         f.hype = Math.max(f.hype, 25)
       }
       if (s.climax) {

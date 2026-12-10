@@ -7,7 +7,7 @@ import { cpu } from '../CpuAi'
 import { Simulation } from '../Simulation'
 import { FIGHTER_VISUALS } from '../../render/FighterVisuals'
 
-function duel(a: 'kill_bill_pandu' | 'boss_director_spoof' | 'power_gabbar' = 'kill_bill_pandu', b: 'simham_babai' | 'power_gabbar' | 'kill_bill_pandu' = 'simham_babai') {
+function duel(a: 'ledger_lallu' | 'retake_raja' | 'meter_maharaja' = 'ledger_lallu', b: 'granite_gopal' | 'meter_maharaja' | 'ledger_lallu' = 'granite_gopal') {
   const sim = new Simulation([a, b], 'Infinite', 42)
   sim.state.fighters[1].x = sim.state.fighters[0].x + 65 * FP
   return sim
@@ -15,7 +15,7 @@ function duel(a: 'kill_bill_pandu' | 'boss_director_spoof' | 'power_gabbar' = 'k
 
 describe('Wave 1 Audit Regressions', () => {
   test('BUG-001: simultaneous counter/teleCounter active windows terminate cleanly without stack overflow', () => {
-    const sim = duel('kill_bill_pandu', 'power_gabbar')
+    const sim = duel('ledger_lallu', 'meter_maharaja')
     sim.step(I.Down | I.Punch, I.Down | I.Punch)
     for (let t = 0; t < 12; t++) {
       expect(() => sim.step(I.Punch, I.Punch)).not.toThrow()
@@ -43,11 +43,11 @@ describe('Wave 1 Audit Regressions', () => {
   })
 
   test('BUG-005: Super activation completes active tick physics/projectiles before applying 22f freeze', () => {
-    const sim = duel('kill_bill_pandu', 'simham_babai')
+    const sim = duel('ledger_lallu', 'granite_gopal')
     sim.state.fighters[1].hype = 100
     sim.state.fighters[0].x = 300 * FP
     sim.state.fighters[1].x = 900 * FP
-    // P1 (Pandu) spawns a projectile so it is mid-flight
+    // P1 (Lallu) spawns a projectile so it is mid-flight
     sim.step(I.SpecialSimple, 0)
     for (let t = 0; t < 12; t++) sim.step()
     const projBefore = sim.state.projectiles[0]
@@ -60,8 +60,8 @@ describe('Wave 1 Audit Regressions', () => {
     expect(sim.state.projectiles[0]?.x).not.toBe(xBefore)
   })
 
-  test('BUG-014: boss_director_spoof copy falls back to wave projectile when opponent has no lastSpecial', () => {
-    const sim = duel('boss_director_spoof', 'simham_babai')
+  test('BUG-014: retake_raja copy falls back to wave projectile when opponent has no lastSpecial', () => {
+    const sim = duel('retake_raja', 'granite_gopal')
     sim.state.fighters[0].hype = 100
     sim.state.fighters[1].x = sim.state.fighters[0].x + 500 * FP
     sim.step(I.Right | I.Punch | I.Kick) // EX copy with foe.lastSpecial === null

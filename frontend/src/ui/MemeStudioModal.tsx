@@ -28,7 +28,7 @@ function voiceSlotsFor(id:FighterId):VoiceSlot[]{
  ]
 }
 
-export function MemeStudioModal({initialFighter='kill_bill_pandu',onClose}:{initialFighter?:FighterId;onClose:()=>void}){
+export function MemeStudioModal({initialFighter='ledger_lallu',onClose}:{initialFighter?:FighterId;onClose:()=>void}){
  const [fighterId,setFighterId]=useState<FighterId>(initialFighter)
  const [tab,setTab]=useState<'faces'|'voices'>('faces')
  const [previewExp,setPreviewExp]=useState<FaceExpression>('neutral')

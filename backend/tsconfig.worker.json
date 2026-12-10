@@ -9,6 +9,7 @@
   },
   "include": [
     "src/worker.ts",
+    "src/daily.ts",
     "src/protocol.ts",
     "../worker-configuration.d.ts"
   ]

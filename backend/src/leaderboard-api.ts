@@ -1,9 +1,11 @@
 import type {IncomingMessage,ServerResponse} from 'node:http'
-import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {dirname,join} from 'node:path'
+import {deriveDailyChallenge,VALID_FIGHTER_IDS} from './daily.js'
 import type {LeaderboardEntry} from './protocol.js'
+
+const postRate = new Map<string, number>()
 
 const scores:LeaderboardEntry[]=[]
 const defaultStoreFile=join(tmpdir(),'tfi-fightkaro-leaderboard.json')
@@ -74,14 +76,18 @@ export async function api(req:IncomingMessage,res:ServerResponse){
  const url=req.url?.split('?')[0]
  if(url!=='/api/leaderboard'&&url!=='/api/daily')return false
  const json=(code:number,data:unknown)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(data))}
- if(url==='/api/daily'){const date=new Date().toISOString().slice(0,10);const day=createHash('sha256').update(date).digest().readUInt32BE(0);json(200,{date,seed:day,fighter:day%12,rival:(day%12+1+(day%11))%12,stage:day%11});return true}
+ if(url==='/api/daily'){json(200,await deriveDailyChallenge());return true}
  const storePath=getStorePath()
  await ensureLoaded(storePath)
  if(req.method==='GET'){json(200,scores);return true}
  if(req.method!=='POST'){json(405,{error:'Use GET or POST'});return true}
+ const clientIp=String(req.headers['x-forwarded-for']??req.socket?.remoteAddress??'local').split(',')[0].trim()
+ const now=Date.now()
+ if(now-(postRate.get(clientIp)??0)<2000){json(429,{error:'Too many submissions'});return true}
+ postRate.set(clientIp,now)
  try{let raw='';for await(const part of req){raw+=part;if(raw.length>2048){json(413,{error:'Entry too large'});return true}}
- const entry=JSON.parse(raw);const cleanName=typeof entry.displayName==='string'?entry.displayName.trim().slice(0,32):'';if(!cleanName||typeof entry.fighterId!=='string'||!entry.fighterId.trim()||!Number.isSafeInteger(entry.score)||entry.score<0||entry.score>100000){json(400,{error:'Invalid score'});return true}
- const inserted:LeaderboardEntry={displayName:cleanName,fighterId:entry.fighterId.trim().slice(0,40),score:entry.score}
+ const entry=JSON.parse(raw);const cleanName=typeof entry.displayName==='string'?entry.displayName.trim().slice(0,32):'';const cleanFighter=typeof entry.fighterId==='string'?entry.fighterId.trim().slice(0,40):'';if(!cleanName||!VALID_FIGHTER_IDS.has(cleanFighter)||!Number.isSafeInteger(entry.score)||entry.score<0||entry.score>100000){json(400,{error:'Invalid score'});return true}
+ const inserted:LeaderboardEntry={displayName:cleanName,fighterId:cleanFighter,score:entry.score}
  scores.push(inserted);scores.sort((a,b)=>b.score-a.score);scores.splice(50)
  const rank=scores.indexOf(inserted)+1
  await saveScores(storePath)

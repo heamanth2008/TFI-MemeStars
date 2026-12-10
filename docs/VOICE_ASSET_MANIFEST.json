@@ -1,0 +1,939 @@
+{
+  "generatedAt": "2026-12-10T10:27:28.283Z",
+  "totalExpected": 133,
+  "totalFound": 0,
+  "totalMissing": 133,
+  "voices": [
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "forwardKick",
+      "voiceKey": "lallu_sp1_case",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_sp1_case",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "downPunch",
+      "voiceKey": "lallu_sp2_hit_me",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_sp2_hit_me",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "downKick",
+      "voiceKey": "lallu_sp3_stew",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_sp3_stew",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "ex",
+      "voiceKey": "lallu_ex_case",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_ex_case",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "super",
+      "voiceKey": "lallu_super",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ledger_lallu",
+      "moveKey": "taunt",
+      "voiceKey": "lallu_taunt",
+      "expectedPath": "/public/assets/audio/voices/ledger_lallu/lallu_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "forwardKick",
+      "voiceKey": "gopal_sp1_sumo",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_sp1_sumo",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "downPunch",
+      "voiceKey": "gopal_sp2_dont_trouble",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_sp2_dont_trouble",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "downKick",
+      "voiceKey": "gopal_sp3_slam",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_sp3_slam",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "ex",
+      "voiceKey": "gopal_ex_sumo",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_ex_sumo",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "super",
+      "voiceKey": "gopal_super",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "granite_gopal",
+      "moveKey": "taunt",
+      "voiceKey": "gopal_taunt",
+      "expectedPath": "/public/assets/audio/voices/granite_gopal/gopal_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "forwardKick",
+      "voiceKey": "outrider_sp1_axe",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_sp1_axe",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "downPunch",
+      "voiceKey": "outrider_sp2_fire",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_sp2_fire",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "downKick",
+      "voiceKey": "outrider_sp3_slide",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_sp3_slide",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "ex",
+      "voiceKey": "outrider_ex_axe",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_ex_axe",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "super",
+      "voiceKey": "outrider_super",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "orchard_outrider",
+      "moveKey": "taunt",
+      "voiceKey": "outrider_taunt",
+      "expectedPath": "/public/assets/audio/voices/orchard_outrider/outrider_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "forwardKick",
+      "voiceKey": "quartermaster_sp1_coin",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_sp1_coin",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "downPunch",
+      "voiceKey": "quartermaster_sp2_sidestep",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_sp2_sidestep",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "downKick",
+      "voiceKey": "quartermaster_sp3_tackle",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_sp3_tackle",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "ex",
+      "voiceKey": "quartermaster_ex_coin",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_ex_coin",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "super",
+      "voiceKey": "quartermaster_super",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "quiet_quartermaster",
+      "moveKey": "taunt",
+      "voiceKey": "quartermaster_taunt",
+      "expectedPath": "/public/assets/audio/voices/quiet_quartermaster/quartermaster_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "forwardKick",
+      "voiceKey": "tempest_sp1_ladle",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_sp1_ladle",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "downPunch",
+      "voiceKey": "tempest_sp2_rage",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_sp2_rage",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "downKick",
+      "voiceKey": "tempest_sp3_rice",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_sp3_rice",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "ex",
+      "voiceKey": "tempest_ex_ladle",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_ex_ladle",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "super",
+      "voiceKey": "tempest_super",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "tiffin_tempest",
+      "moveKey": "taunt",
+      "voiceKey": "tempest_taunt",
+      "expectedPath": "/public/assets/audio/voices/tiffin_tempest/tempest_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "forwardKick",
+      "voiceKey": "maharaja_sp1_antakshari",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_sp1_antakshari",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "downPunch",
+      "voiceKey": "maharaja_sp2_tell_you",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_sp2_tell_you",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "downKick",
+      "voiceKey": "maharaja_sp3_tornado",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_sp3_tornado",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "ex",
+      "voiceKey": "maharaja_ex_antakshari",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_ex_antakshari",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "super",
+      "voiceKey": "maharaja_super",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "taunt",
+      "voiceKey": "maharaja_taunt",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "meter_maharaja",
+      "moveKey": "deputyTaunt",
+      "voiceKey": "maharaja_taunt_deputy",
+      "expectedPath": "/public/assets/audio/voices/meter_maharaja/maharaja_taunt_deputy",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "forwardKick",
+      "voiceKey": "rani_sp1_chariot",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_sp1_chariot",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "downPunch",
+      "voiceKey": "rani_sp2_catapult",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_sp2_catapult",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "downKick",
+      "voiceKey": "rani_sp3_shieldwall",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_sp3_shieldwall",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "ex",
+      "voiceKey": "rani_ex_chariot",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_ex_chariot",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "super",
+      "voiceKey": "rani_super",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "rivet_rani",
+      "moveKey": "taunt",
+      "voiceKey": "rani_taunt",
+      "expectedPath": "/public/assets/audio/voices/rivet_rani/rani_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "forwardKick",
+      "voiceKey": "marshal_sp1_veena",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_sp1_veena",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "downPunch",
+      "voiceKey": "marshal_sp2_sandstorm",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_sp2_sandstorm",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "downKick",
+      "voiceKey": "marshal_sp3_heeldrop",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_sp3_heeldrop",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "ex",
+      "voiceKey": "marshal_ex_veena",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_ex_veena",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "super",
+      "voiceKey": "marshal_super",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "monsoon_marshal",
+      "moveKey": "taunt",
+      "voiceKey": "marshal_taunt",
+      "expectedPath": "/public/assets/audio/voices/monsoon_marshal/marshal_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "forwardKick",
+      "voiceKey": "comet_sp1_scooter",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_sp1_scooter",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "downPunch",
+      "voiceKey": "comet_sp2_whistle",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_sp2_whistle",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "downKick",
+      "voiceKey": "comet_sp3_kick",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_sp3_kick",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "ex",
+      "voiceKey": "comet_ex_scooter",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_ex_scooter",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "super",
+      "voiceKey": "comet_super",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "carnival_comet",
+      "moveKey": "taunt",
+      "voiceKey": "comet_taunt",
+      "expectedPath": "/public/assets/audio/voices/carnival_comet/comet_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "forwardKick",
+      "voiceKey": "lad_sp1_banana",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_sp1_banana",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "downPunch",
+      "voiceKey": "lad_sp2_heart",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_sp2_heart",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "downKick",
+      "voiceKey": "lad_sp3_somersault",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_sp3_somersault",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "ex",
+      "voiceKey": "lad_ex_banana",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_ex_banana",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "super",
+      "voiceKey": "lad_super",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "lantern_lad",
+      "moveKey": "taunt",
+      "voiceKey": "lad_taunt",
+      "expectedPath": "/public/assets/audio/voices/lantern_lad/lad_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "forwardKick",
+      "voiceKey": "dev_sp1_biryani",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_sp1_biryani",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "downPunch",
+      "voiceKey": "dev_sp2_lag",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_sp2_lag",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "downKick",
+      "voiceKey": "dev_sp3_chair",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_sp3_chair",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "ex",
+      "voiceKey": "dev_ex_biryani",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_ex_biryani",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "super",
+      "voiceKey": "dev_super",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "deadline_dev",
+      "moveKey": "taunt",
+      "voiceKey": "dev_taunt",
+      "expectedPath": "/public/assets/audio/voices/deadline_dev/dev_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "forwardKick",
+      "voiceKey": "pavan_sp1_snack",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_sp1_snack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "downPunch",
+      "voiceKey": "pavan_sp2_dunno",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_sp2_dunno",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "downKick",
+      "voiceKey": "pavan_sp3_stumble",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_sp3_stumble",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "ex",
+      "voiceKey": "pavan_ex_snack",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_ex_snack",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "super",
+      "voiceKey": "pavan_super",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "pocket_pavan",
+      "moveKey": "taunt",
+      "voiceKey": "pavan_taunt",
+      "expectedPath": "/public/assets/audio/voices/pocket_pavan/pavan_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "forwardKick",
+      "voiceKey": "raja_sp1_camera",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_sp1_camera",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "downPunch",
+      "voiceKey": "raja_sp2_parody",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_sp2_parody",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "downKick",
+      "voiceKey": "raja_sp3_slate",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_sp3_slate",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "ex",
+      "voiceKey": "raja_ex_camera",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_ex_camera",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "super",
+      "voiceKey": "raja_super",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "retake_raja",
+      "moveKey": "taunt",
+      "voiceKey": "raja_taunt",
+      "expectedPath": "/public/assets/audio/voices/retake_raja/raja_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "forwardKick",
+      "voiceKey": "titan_sp1_reel",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_sp1_reel",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "downPunch",
+      "voiceKey": "titan_sp2_flash",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_sp2_flash",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "downKick",
+      "voiceKey": "titan_sp3_collection",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_sp3_collection",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "ex",
+      "voiceKey": "titan_ex_reel",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_ex_reel",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "super",
+      "voiceKey": "titan_super",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "ticket_titan",
+      "moveKey": "taunt",
+      "voiceKey": "titan_taunt",
+      "expectedPath": "/public/assets/audio/voices/ticket_titan/titan_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "forwardKick",
+      "voiceKey": "dada_sp1_chill",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_sp1_chill",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "downPunch",
+      "voiceKey": "dada_sp2_slang",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_sp2_slang",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "downKick",
+      "voiceKey": "dada_sp3_convoy",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_sp3_convoy",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "ex",
+      "voiceKey": "dada_ex_chill",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_ex_chill",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "super",
+      "voiceKey": "dada_super",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "dryland_dada",
+      "moveKey": "taunt",
+      "voiceKey": "dada_taunt",
+      "expectedPath": "/public/assets/audio/voices/dryland_dada/dada_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "forwardKick",
+      "voiceKey": "clerk_sp1_metro",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_sp1_metro",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "downPunch",
+      "voiceKey": "clerk_sp2_tweet",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_sp2_tweet",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "downKick",
+      "voiceKey": "clerk_sp3_startup",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_sp3_startup",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "ex",
+      "voiceKey": "clerk_ex_metro",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_ex_metro",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "super",
+      "voiceKey": "clerk_super",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "cloud_clerk",
+      "moveKey": "taunt",
+      "voiceKey": "clerk_taunt",
+      "expectedPath": "/public/assets/audio/voices/cloud_clerk/clerk_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "forwardKick",
+      "voiceKey": "dara_sp1_challenge",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_sp1_challenge",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "downPunch",
+      "voiceKey": "dara_sp2_bus",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_sp2_bus",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "downKick",
+      "voiceKey": "dara_sp3_roar",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_sp3_roar",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "ex",
+      "voiceKey": "dara_ex_challenge",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_ex_challenge",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "super",
+      "voiceKey": "dara_super",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "drumbeat_dara",
+      "moveKey": "taunt",
+      "voiceKey": "dara_taunt",
+      "expectedPath": "/public/assets/audio/voices/drumbeat_dara/dara_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "forwardKick",
+      "voiceKey": "shashi_sp1_button",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_sp1_button",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "downPunch",
+      "voiceKey": "shashi_sp2_listen",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_sp2_listen",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "downKick",
+      "voiceKey": "shashi_sp3_yatra",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_sp3_yatra",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "ex",
+      "voiceKey": "shashi_ex_button",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_ex_button",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "super",
+      "voiceKey": "shashi_super",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "switchboard_shashi",
+      "moveKey": "taunt",
+      "voiceKey": "shashi_taunt",
+      "expectedPath": "/public/assets/audio/voices/switchboard_shashi/shashi_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "forwardKick",
+      "voiceKey": "planner_sp1_senior",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_sp1_senior",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "downPunch",
+      "voiceKey": "planner_sp2_cycle",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_sp2_cycle",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "downKick",
+      "voiceKey": "planner_sp3_laser",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_sp3_laser",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "ex",
+      "voiceKey": "planner_ex_senior",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_ex_senior",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "super",
+      "voiceKey": "planner_super",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "prism_planner",
+      "moveKey": "taunt",
+      "voiceKey": "planner_taunt",
+      "expectedPath": "/public/assets/audio/voices/prism_planner/planner_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "forwardKick",
+      "voiceKey": "mediator_sp1_poke",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_sp1_poke",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "downPunch",
+      "voiceKey": "mediator_sp2_peace",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_sp2_peace",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "downKick",
+      "voiceKey": "mediator_sp3_spin",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_sp3_spin",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "ex",
+      "voiceKey": "mediator_ex_poke",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_ex_poke",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "super",
+      "voiceKey": "mediator_super",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "garden_mediator",
+      "moveKey": "taunt",
+      "voiceKey": "mediator_taunt",
+      "expectedPath": "/public/assets/audio/voices/garden_mediator/mediator_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "forwardKick",
+      "voiceKey": "bala_sp1_splash",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_sp1_splash",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "downPunch",
+      "voiceKey": "bala_sp2_sneeze",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_sp2_sneeze",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "downKick",
+      "voiceKey": "bala_sp3_buzz",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_sp3_buzz",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "ex",
+      "voiceKey": "bala_ex_splash",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_ex_splash",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "super",
+      "voiceKey": "bala_super",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "bridge_builder_bala",
+      "moveKey": "taunt",
+      "voiceKey": "bala_taunt",
+      "expectedPath": "/public/assets/audio/voices/bridge_builder_bala/bala_taunt",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "forwardKick",
+      "voiceKey": "courier_sp1_counter",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_sp1_counter",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "downPunch",
+      "voiceKey": "courier_sp2_baton",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_sp2_baton",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "downKick",
+      "voiceKey": "courier_sp3_tears",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_sp3_tears",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "ex",
+      "voiceKey": "courier_ex_counter",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_ex_counter",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "super",
+      "voiceKey": "courier_super",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_super",
+      "status": "procedural_fallback"
+    },
+    {
+      "fighterId": "chrome_courier",
+      "moveKey": "taunt",
+      "voiceKey": "courier_taunt",
+      "expectedPath": "/public/assets/audio/voices/chrome_courier/courier_taunt",
+      "status": "procedural_fallback"
+    }
+  ]
+}
